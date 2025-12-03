@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Гитарный курс для программистов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-elevated: #0b1020;
+      --bg-card: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #0ea5e9;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --success: #4ade80;
+      --border: rgba(148, 163, 184, 0.25);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d2538 0, #050816 40%, #020617 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1200px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 20px 40px rgba(15, 23, 42, 0.8),
+        0 0 90px rgba(56, 189, 248, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 55%),
+                  linear-gradient(to right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.95));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at 30% 20%, #facc15 0, #f97316 30%, #0f172a 70%);
+      box-shadow:
+        0 0 25px rgba(250, 204, 21, 0.7),
+        0 0 60px rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #020617;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-title span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+    }
+
+    main.layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+      min-height: 540px;
+      max-height: calc(100vh - 140px);
+    }
+
+    aside.sidebar {
+      border-right: 1px solid rgba(148, 163, 184, 0.24);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .progress-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%),
+        rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+      transition: width 0.3s ease-out;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .lessons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .lesson-item {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 8px 9px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      transition: all 0.18s ease-out;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--accent);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.95));
+      transform: translateY(-1px);
+    }
+
+    .lesson-item.active {
+      border-color: var(--accent-strong);
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.96), rgba(8, 47, 73, 0.95));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+
+    .lesson-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lesson-title {
+      font-size: 13px;
+    }
+
+    .lesson-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .lesson-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-small {
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 10px;
+    }
+
+    .lesson-status-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    section.content {
+      padding: 14px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .content-top {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1.3fr);
+      gap: 10px;
+      min-height: 260px;
+      max-height: 360px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title span.badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .mini-tags {
+      display: flex;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .theory-text {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .theory-text p {
+      margin: 0 0 5px 0;
+    }
+
+    .theory-text ul {
+      padding-left: 18px;
+      margin: 0 0 6px 0;
+    }
+
+    .theory-highlight {
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .tasks-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .task-item {
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 6px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.97);
+      transition: all 0.18s ease-out;
+    }
+
+    .task-item:hover {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .task-item.active {
+      border-color: var(--accent-strong);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .task-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-title {
+      font-size: 12px;
+    }
+
+    .task-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .task-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+    }
+
+    .content-bottom {
+      flex: 1;
+      min-height: 220px;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .editor-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .editor-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-badge {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 2px 8px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .editor-card {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 8px;
+    }
+
+    .code-area {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .output-area {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .code-header,
+    .output-header {
+      padding: 7px 9px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(2, 6, 23, 0.96));
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    textarea#code-editor {
+      flex: 1;
+      border: none;
+      resize: none;
+      padding: 10px;
+      background: radial-gradient(circle at top, #000000, #020617);
+      color: var(--text);
+      font-family: "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.3;
+      outline: none;
+      tab-size: 4;
+      overflow: auto;
+    }
+
+    pre#output {
+      flex: 1;
+      margin: 0;
+      padding: 10px;
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 12px;
+      background: radial-gradient(circle at top, #020617, #000000);
+      color: var(--text-muted);
+      overflow: auto;
+    }
+
+    .buttons-row {
+      padding: 6px 9px 8px 9px;
+      border-top: 1px solid rgba(30, 64, 175, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.95));
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease-out;
+    }
+
+    button.primary {
+      border-color: var(--accent-strong);
+      background: radial-gradient(circle at top, #0ea5e9, #0369a1);
+      color: #0b1120;
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.7),
+        0 0 40px rgba(37, 99, 235, 0.7);
+      font-weight: 600;
+    }
+
+    button.outline-soft {
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    button:not(:disabled):hover {
+      transform: translateY(-0.5px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    }
+
+    .status-indicator {
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .status-dot.ok {
+      background: var(--success);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);
+    }
+
+    .status-dot.bad {
+      background: var(--danger);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.8);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 14px 10px 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      z-index: 999;
+    }
+
+    #loader.active {
+      display: flex;
+    }
+
+    .loader-inner {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 320px;
+      box-shadow:
+        0 20px 40px rgba(15, 23, 42, 0.9),
+        0 0 60px rgba(56, 189, 248, 0.3);
+    }
+
+    .loader-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-bar-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9, #22c55e);
+      background-size: 200% 100%;
+      animation: loader-anim 1.2s linear infinite;
+    }
+
+    @keyframes loader-anim {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(50%);
+      }
+    }
+
+    @media (max-width: 960px) {
+      main.layout {
+        grid-template-columns: 1fr;
+      }
+      aside.sidebar {
+        min-height: 180px;
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .content-top {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+      .editor-card {
+        grid-template-columns: 1fr;
+      }
+      .app {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader" class="active">
+    <div class="loader-inner">
+      <div style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:18px;">🎸</span>
+        <span>Загружаем Python-движок в браузер…</span>
+      </div>
+      <div style="font-size:12px;color:#9ca3af;">
+        Это как загрузочный экран в игре: подождём немного, и можно будет писать код прямо здесь.
+      </div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+      <div style="font-size:11px;color:#6b7280;">
+        Если загрузка долго не идёт: проверь интернет или открой файл через GitHub Pages/HTTP, а не как
+        <code>file://</code>.
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">G</div>
+        <div class="brand-title">
+          <h1>Гитара для программистов</h1>
+          <span>Интерактивный курс с Python-задачами</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pill">
+          <div class="pill-dot"></div>
+          <span>Python в браузере · Pyodide</span>
+        </div>
+        <div class="pill">
+          <span>🎮</span>
+          <span>Примеры из игр и кино</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-section-title">Прогресс</div>
+        <div class="progress-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Курс прохожу как side-quest</span>
+            <span style="font-size:12px;">🎯</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-count">0 / 0 задач</span>
+            <span id="progress-percent">0%</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section-title">Уроки</div>
+        <div class="lessons-list" id="lessons-list"></div>
+      </aside>
+
+      <section class="content">
+        <div class="content-top">
+          <div class="card">
+            <div class="card-inner">
+              <div class="card-header">
+                <div class="card-title">
+                  <span id="lesson-title">Выбери урок слева</span>
+                  <span class="badge" id="lesson-badge">теория · практика</span>
+                </div>
+                <div class="mini-tags">
+                  <span>🎬 игры и кино</span>
+                  <span>🎸 гитара</span>
+                  <span>🐍 Python</span>
+                </div>
+              </div>
+              <div class="theory-text" id="lesson-theory">
+                <p>
+                  Этот курс строит гитару как систему, понятную программисту: струны — как индексы в массиве,
+                  аккорды — как структуры данных, ритм — как цикл с таймером.
+                </p>
+                <p>
+                  Выбирай урок слева, читай теорию, а затем решай задачи внизу, прогоняя свои решения через
+                  тесты.
+                </p>
+                <div class="theory-highlight">
+                  Представь, что ты герой вроде Элли из <strong>The Last of Us</strong> или Джонни Сильверхэнд
+                  из <strong>Cyberpunk 2077</strong>: гитара — твой инструмент, а код — это твой Dev-консоль.
+                  Здесь ты прокачиваешь оба навыка сразу.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-inner">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>Задачи урока</span>
+                  <span class="badge" id="lesson-tasks-badge">0 задач</span>
+                </div>
+                <div class="mini-tags">
+                  <span>автотесты</span>
+                  <span>повторение тем</span>
+                </div>
+              </div>
+              <div class="tasks-list" id="tasks-list">
+                <div style="font-size:12px;color:#9ca3af;">
+                  Сначала выбери урок слева. Здесь появятся задачи: каждая — как маленький квест. Решай их
+                  внизу в редакторе.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-bottom">
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <div class="code-badge">
+                <span>🐍</span>
+                <span>Python 3 (Pyodide)</span>
+              </div>
+              <div id="current-task-label">Задача не выбрана</div>
+            </div>
+            <div class="editor-toolbar-right">
+              <div class="status-indicator" id="tests-status">
+                <div class="status-dot"></div>
+                <span>Тесты ещё не запускались</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <div class="code-area">
+              <div class="code-header">
+                <span>Редактор кода</span>
+                <span style="font-size:11px;color:#9ca3af;">Tab = 4 пробела · Ctrl+Enter — запуск</span>
+              </div>
+              <textarea id="code-editor" spellcheck="false" placeholder="# Выбери задачу, чтобы увидеть стартовый код"></textarea>
+              <div class="buttons-row">
+                <div class="btn-group">
+                  <button id="run-code-btn" class="outline-soft" disabled>
+                    ▶ Запустить код
+                  </button>
+                  <button id="run-tests-btn" class="outline-soft" disabled>
+                    ✅ Проверить задание тестами
+                  </button>
+                </div>
+                <button id="submit-task-btn" class="primary" disabled>
+                  🏁 Отправить на зачёт
+                </button>
+              </div>
+            </div>
+
+            <div class="output-area">
+              <div class="output-header">
+                <span>Вывод / результаты тестов</span>
+                <button id="clear-output-btn" style="font-size:11px;padding:3px 9px;">
+                  Очистить
+                </button>
+              </div>
+              <pre id="output">Тут будет вывод твоей программы и результаты тестов.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Курс создан как личный тренажёр: можно проходить по кругу, возвращаясь к задачам — как к любимым уровням
+        в игре.
+      </div>
+      <div>
+        Прогресс сохраняется в браузере (localStorage). Можно смело закрывать вкладку — зачёты не пропадут.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pyodide CDN (Python в браузере) -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+
+  <script>
+    // ==== ДАННЫЕ КУРСА ====
+
+    const COURSE = {
+      title: "Гитара для программистов",
+      lessons: [
+        {
+          id: "lesson1",
+          title: "Урок 1. Как устроена гитара (структура) + ритм",
+          estimated: "30–40 мин",
+          tags: ["основа", "ритм", "гитара"],
+          theory: `
+<p><strong>Гитара как структура данных.</strong></p>
+<p>
+Классическая гитара — это 6 струн. Программисту удобно думать о них как о массиве длины 6.
+Но есть нюанс: гитаристы считают струны снизу вверх:
+</p>
+<ul>
+  <li><strong>1-я струна</strong> — самая тонкая, самая нижняя;</li>
+  <li><strong>6-я струна</strong> — самая толстая, сверху.</li>
+</ul>
+<p>
+Представь билд персонажа в игре: у него есть 6 основых параметров. Меняя каждый параметр (струну),
+ты меняешь результат — звук аккорда.
+</p>
+<p><strong>Лады как индексы.</strong></p>
+<p>
+Лады — это вертикальные «деления» на грифе. 0 лад — открытая струна, 1-й лад — первый за порожком и т.д.
+Похоже на индексы в массиве: 0, 1, 2…
+</p>
+<p><strong>Ритм как цикл.</strong></p>
+<p>
+Большинство рок/поп песен идут в размере <strong>4/4</strong> — это как игровой цикл из четырёх тактов:
+удар — раз, два, три, четыре, снова.
+Вспомни любую сцену, где герой играет на гитаре (Элли в <em>The Last of Us</em> или Мигель в
+<em>Coco</em>): рука двигается как чёткий цикл.
+</p>
+<div class="theory-highlight">
+  <strong>Связь с кодом:</strong> сейчас задачи будут про индексацию, циклы и базовую математику. 
+  Всё это напрямую ляжет на реальные приёмы игры: счёт долей, длина нот, тайминг ударов.
+</div>
+`,
+          tasks: [
+            {
+              id: "lesson1_task1",
+              title: "Соседняя струна (циклический массив)",
+              description:
+                "Представь, что ты перелезаешь по струнам как по кольцевому массиву: после 6-й снова идёт 1-я.",
+              difficulty: "легко",
+              recap: [],
+              starterCode: `def next_string(string_number: int) -> int:
+    \"\"\"Возвращает номер соседней струны сверху.
+    Струны считаются 1..6. После 6-й снова идёт 1-я.
+    
+    Примеры:
+    >>> next_string(1)
+    2
+    >>> next_string(6)
+    1
+    \"\"\"
+    # Напиши решение:
+    # 1. Проверь, что string_number в диапазоне 1..6 (можно не делать строгую валидацию)
+    # 2. Верни следующую струну. Если была 6 — верни 1.
+    pass
+`,
+              tests: `
+def test_next_string():
+    assert next_string(1) == 2
+    assert next_string(2) == 3
+    assert next_string(5) == 6
+    assert next_string(6) == 1
+    print("Все тесты для next_string пройдены!")
+
+test_next_string()
+`,
+            },
+            {
+              id: "lesson1_task2",
+              title: "Длительность ноты в долях такта",
+              description:
+                "Как в саундтреках к играм: каждая нота занимает определённую долю такта.",
+              difficulty: "средне",
+              recap: [],
+              starterCode: `def duration_to_beats(symbol: str, base: int = 4) -> float:
+    \"\"\"Преобразует обозначение длительности в количество долей такта.
+
+    symbol:
+      "w"  — целая нота (1 такт)
+      "h"  — половинная (1/2 такта)
+      "q"  — четвертная (1/4 такта)
+      "e"  — восьмая (1/8 такта)
+      "s"  — шестнадцатая (1/16 такта)
+
+    base — знаменатель размера (по умолчанию 4, как в 4/4).
+    Возвращаемое значение — сколько долей (четвертных) занимает нота в размере base.
+
+    Подсказка: в размере 4/4 целая нота = 4 доли (четверти), половинная = 2, четверть = 1 и т.д.
+    \"\"\"
+    # Напиши логику через словарь map или if/elif.
+    pass
+`,
+              tests: `
+def test_duration_to_beats():
+    assert duration_to_beats("w") == 4.0  # целая нота = 4 четверти
+    assert duration_to_beats("h") == 2.0
+    assert duration_to_beats("q") == 1.0
+    assert duration_to_beats("e") == 0.5
+    assert duration_to_beats("s") == 0.25
+    print("Все тесты для duration_to_beats пройдены!")
+
+test_duration_to_beats()
+`,
+            },
+            {
+              id: "lesson1_task3",
+              title: "Метроном: тайминги кликов",
+              description:
+                "Как в тренировочном режиме в игре: считаем, когда именно должен щёлкать метроном.",
+              difficulty: "средне",
+              recap: ["арифметика времени"],
+              starterCode: `def metronome_clicks(bpm: int, bars: int) -> list[float]:
+    \"\"\"Возвращает список временных отметок (в секундах) для кликов метронома.
+
+    bpm  — удары в минуту (beats per minute)
+    bars — количество тактов. Считаем, что размер 4/4 (4 удара в такте).
+
+    Подсказка:
+      - Длительность одного удара (четверти) = 60 / bpm секунд.
+      - Всего ударов = bars * 4.
+      - Первый удар считается в 0.0 секунд.
+    \"\"\"
+    # Например: bpm = 60, bars = 1 -> [0.0, 1.0, 2.0, 3.0]
+    pass
+`,
+              tests: `
+def almost_equal(a, b, eps=1e-6):
+    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
+
+def test_metronome_clicks():
+    res = metronome_clicks(60, 1)
+    assert len(res) == 4
+    for i, v in enumerate(res):
+        almost_equal(v, float(i))
+
+    res2 = metronome_clicks(120, 2)
+    # 120 bpm -> шаг 0.5 секунды, 2 такта по 4 удара = 8 кликов
+    assert len(res2) == 8
+    almost_equal(res2[0], 0.0)
+    almost_equal(res2[1], 0.5)
+    almost_equal(res2[-1], 3.5)
+    print("Все тесты для metronome_clicks пройдены!")
+
+test_metronome_clicks()
+`,
+            },
+          ],
+        },
+        {
+          id: "lesson2",
+          title: "Урок 2. Аккорды как структуры данных",
+          estimated: "35–45 мин",
+          tags: ["аккорды", "структуры данных"],
+          theory: `
+<p><strong>Аккорды как объекты.</strong></p>
+<p>
+Аккорд — это набор звуков, сыгранных одновременно. На гитаре это комбинация струн и ладов.
+Очень удобно представить аккорд как структуру данных: список или словарь.
+</p>
+<ul>
+  <li>Мажорные и минорные аккорды — как разные классы одного типа;</li>
+  <li>Power-chord (квинта) — минималистичный билд: только корень и квинта, как у гитаристов в рок-играх.</li>
+</ul>
+<p>
+Вспомни, как в <em>Guitar Hero</em> или ритм-играх цвета кнопок соответствуют струнам/позициям.
+В реальной гитаре у тебя те же данные — только на физическом грифе.
+</p>
+<div class="theory-highlight">
+  <strong>Связь с кодом:</strong> мы будем представлять аккорды как списки и словари, 
+  реализовывать power-chord и транспозицию прогрессий — всё это поможет видеть музыку как 
+  данные, а не магию.
+</div>
+`,
+          tasks: [
+            {
+              id: "lesson2_task1",
+              title: "Power-chord на двух струнах",
+              description:
+                "Строим квинтовый аккорд (power-chord), как в рок/метал-сценах из игр и фильмов.",
+              difficulty: "средне",
+              recap: ["лады", "струны"],
+              starterCode: `def power_chord(root_fret: int) -> list[tuple[int, int]]:
+    \"\"\"Строит power-chord (квинта) на 5 и 6 струне.
+
+    Возвращает список из пар (string_number, fret_number), который нужно зажать:
+      - 6 струна: лад root_fret
+      - 5 струна: лад root_fret + 2
+
+    Пример:
+    >>> power_chord(3)
+    [(6, 3), (5, 5)]
+    \"\"\"
+    # Верни список из двух кортежей.
+    pass
+`,
+              tests: `
+def test_power_chord():
+    assert power_chord(3) == [(6, 3), (5, 5)]
+    assert power_chord(0) == [(6, 0), (5, 2)]
+    assert power_chord(7) == [(6, 7), (5, 9)]
+    print("Все тесты для power_chord пройдены!")
+
+test_power_chord()
+`,
+            },
+            {
+              id: "lesson2_task2",
+              title: "Прогрессия аккордов как список",
+              description:
+                "Прогрессия — как список шагов в квесте: идём по аккордам последовательно.",
+              difficulty: "средне",
+              recap: ["списки", "циклы"],
+              starterCode: `def transpose_progression(prog: list[int], steps: int) -> list[int]:
+    \"\"\"Транспонирует прогрессию аккордов на заданное количество полутонов (ладов).
+
+    prog   — список ладов (например, [0, 3, 5, 7])
+    steps  — на сколько ладов сдвинуть (может быть отрицательным)
+
+    Пример:
+    >>> transpose_progression([0, 3, 5, 7], 2)
+    [2, 5, 7, 9]
+    \"\"\"
+    # Верни новый список, не меняя исходный.
+    pass
+`,
+              tests: `
+def test_transpose_progression():
+    assert transpose_progression([0, 3, 5, 7], 2) == [2, 5, 7, 9]
+    assert transpose_progression([0, 3, 5, 7], -2) == [-2, 1, 3, 5]
+    base = [1, 4, 6]
+    res = transpose_progression(base, 0)
+    assert res == base and res is not base, "Должен быть новый список"
+    print("Все тесты для transpose_progression пройдены!")
+
+test_transpose_progression()
+`,
+            },
+            {
+              id: "lesson2_task3",
+              title: "Карта минут практики по дням",
+              description:
+                "Как расписание тренировок персонажа: сколько минут играешь в каждый день недели.",
+              difficulty: "средне",
+              recap: ["dict"],
+              starterCode: `def practice_plan(minutes_per_day: int) -> dict:
+    \"\"\"Создаёт словарь с планом практики на неделю.
+
+    Ключи: названия дней недели (по-английски): 
+      "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+
+    Значения: сколько минут играть в каждый день.
+    Для простоты считаем, что в каждый день одинаково.
+
+    Пример:
+    >>> practice_plan(20)["Mon"]
+    20
+    \"\"\"
+    # Верни dict с семью ключами.
+    pass
+`,
+              tests: `
+def test_practice_plan():
+    plan = practice_plan(20)
+    assert set(plan.keys()) == {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
+    assert all(v == 20 for v in plan.values())
+    plan2 = practice_plan(0)
+    assert all(v == 0 for v in plan2.values())
+    print("Все тесты для practice_plan пройдены!")
+
+test_practice_plan()
+`,
+            },
+          ],
+        },
+        {
+          id: "lesson3",
+          title: "Урок 3. Повторение: ритм, структуры, тренировки",
+          estimated: "40–50 мин",
+          tags: ["повторение", "микс тем"],
+          theory: `
+<p><strong>Повторение — как New Game+.</strong></p>
+<p>
+В кино и играх герой часто возвращается к одной и той же теме, но на новом уровне: 
+новые аранжировки, новые вариации импровизаций.
+Так же и здесь: мы смешиваем ритм, аккорды и тренировки в общие задачи.
+</p>
+<p>
+Ты уже знаешь, как считать доли, строить power-chord и хранить расписание практики.
+Теперь проверим, насколько легко комбинировать эти идеи.
+</p>
+<div class="theory-highlight">
+  <strong>Совет по прохождению:</strong> делай задачи не только «на зачёт», 
+  но и ради ощущений. Меняй числа, придумывай свои прогрессии, играйся с кодом —
+  как будто меняешь билд персонажа.
+</div>
+`,
+          tasks: [
+            {
+              id: "lesson3_task1",
+              title: "Суммарное время ритмического рисунка",
+              description:
+                "Комбинируем знание длительностей: считаем, сколько долей занимает весь рисунок.",
+              difficulty: "средне+",
+              recap: ["lesson1_task2"],
+              starterCode: `def pattern_duration(pattern: list[str]) -> float:
+    \"\"\"Считает суммарную длительность ритмического рисунка в долях.
+
+    pattern — список символов длительностей (\"w\", \"h\", \"q\", \"e\", \"s\")
+
+    Используй функцию duration_to_beats из первого урока (можно скопировать её сюда).
+    \"\"\"
+    # Реализуй сумму длительностей.
+    pass
+`,
+              tests: `# Для этой задачи предполагается, что ты определил duration_to_beats,
+# либо скопировал её сюда из первого урока.
+
+def default_duration_to_beats(symbol: str, base: int = 4) -> float:
+    mapping = {"w": 4.0, "h": 2.0, "q": 1.0, "e": 0.5, "s": 0.25}
+    return mapping[symbol]
+
+# Если пользователь не определил duration_to_beats, используем дефолтную:
+try:
+    duration_to_beats  # type: ignore
+except NameError:
+    duration_to_beats = default_duration_to_beats  # type: ignore
+
+def almost_equal(a, b, eps=1e-6):
+    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
+
+def test_pattern_duration():
+    almost_equal(pattern_duration(["q", "q", "q", "q"]), 4.0)
+    almost_equal(pattern_duration(["h", "h"]), 4.0)
+    almost_equal(pattern_duration(["q", "e", "e"]), 2.0)
+    almost_equal(pattern_duration(["s"] * 16), 4.0)
+    print("Все тесты для pattern_duration пройдены!")
+
+test_pattern_duration()
+`,
+            },
+            {
+              id: "lesson3_task2",
+              title: "Комбо-прогрессия с планом практики",
+              description:
+                "Считаем, сколько раз ты успеешь проиграть прогрессию за тренировку.",
+              difficulty: "средне+",
+              recap: ["lesson1_task3", "lesson2_task2", "lesson2_task3"],
+              starterCode: `def how_many_loops(bpm: int, bars: int, minutes: int) -> int:
+    \"\"\"Считает, сколько раз можно проиграть прогрессию за тренировку.
+
+    bpm     — удары в минуту
+    bars    — длина прогрессии в тактах (размер 4/4)
+    minutes — сколько минут длится тренировка
+
+    Подсказка:
+      - Узнай длительность одного круга прогрессии в секундах.
+      - Переведи тренировку в секунды.
+      - Верни целое количество полных повторов (floor).
+    \"\"\"
+    # Можно переиспользовать идею из metronome_clicks.
+    pass
+`,
+              tests: `
+import math
+
+def almost_equal(a, b, eps=1e-6):
+    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
+
+def how_long_one_loop(bpm: int, bars: int) -> float:
+    beat = 60.0 / bpm
+    return bars * 4 * beat
+
+def test_how_many_loops():
+    loops = how_many_loops(60, 4, 1)  # 1 минута, 4 такта по 4 удара, 60 bpm
+    # один круг прогрессии = 16 секунд -> 60 / 16 = 3.x -> 3 полных круга
+    assert loops == 3
+
+    loops2 = how_many_loops(120, 2, 5)
+    # посчитаем через эталонную функцию
+    expected = int((5 * 60) // how_long_one_loop(120, 2))
+    assert loops2 == expected
+    print("Все тесты для how_many_loops пройдены!")
+
+test_how_many_loops()
+`,
+            },
+            {
+              id: "lesson3_task3",
+              title: "Еженедельный прогресс: сколько часов набрал",
+              description:
+                "Повторяем dict: считаем, сколько суммарно часов ты отыграл за неделю.",
+              difficulty: "средне",
+              recap: ["lesson2_task3"],
+              starterCode: `def weekly_hours(plan: dict) -> float:
+    \"\"\"Считает суммарное количество часов практики за неделю.
+
+    plan — словарь формата {"Mon": минуты, ...} как в practice_plan.
+
+    Верни количество часов (с дробной частью).
+    \"\"\"
+    # Используй сумму минут и переведи в часы.
+    pass
+`,
+              tests: `
+def test_weekly_hours():
+    plan = {"Mon": 20, "Tue": 20, "Wed": 20, "Thu": 20, "Fri": 20, "Sat": 0, "Sun": 0}
+    res = weekly_hours(plan)
+    assert abs(res - (20 * 5) / 60) < 1e-6
+
+    plan2 = {"Mon": 60, "Tue": 60, "Wed": 60, "Thu": 60, "Fri": 60, "Sat": 60, "Sun": 60}
+    assert abs(weekly_hours(plan2) - 7.0) < 1e-6
+    print("Все тесты для weekly_hours пройдены!")
+
+test_weekly_hours()
+`,
+            },
+          ],
+        },
+      ],
+    };
+
+    // ==== ПРОГРЕСС (localStorage) ====
+
+    const STORAGE_KEY = "guitar_course_progress_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { tasks: {} };
+        return JSON.parse(raw);
+      } catch (e) {
+        return { tasks: {} };
+      }
+    }
+
+    function saveProgress(progress) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        console.warn("Не удалось сохранить прогресс:", e);
+      }
+    }
+
+    let progress = loadProgress();
+
+    function getAllTasks() {
+      const tasks = [];
+      COURSE.lessons.forEach((lesson) => {
+        lesson.tasks.forEach((task) => {
+          tasks.push({ lesson, task });
+        });
+      });
+      return tasks;
+    }
+
+    function updateGlobalProgressUI() {
+      const tasks = getAllTasks();
+      const total = tasks.length;
+      const solved = tasks.reduce((acc, { task }) => {
+        const info = progress.tasks[task.id];
+        return acc + (info && info.solved ? 1 : 0);
+      }, 0);
+
+      const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
+
+      const bar = document.getElementById("progress-bar-fill");
+      const count = document.getElementById("progress-count");
+      const percentEl = document.getElementById("progress-percent");
+
+      bar.style.width = percent + "%";
+      count.textContent = `${solved} / ${total} задач`;
+      percentEl.textContent = `${percent}%`;
+    }
+
+    // ==== РЕНДЕР УРОКОВ И ЗАДАЧ ====
+
+    let currentLessonId = null;
+    let currentTaskId = null;
+    let lastTestsPassed = false;
+
+    function renderLessonsList() {
+      const container = document.getElementById("lessons-list");
+      container.innerHTML = "";
+
+      COURSE.lessons.forEach((lesson, index) => {
+        const lessonSolvedCount = lesson.tasks.filter((t) => {
+          const info = progress.tasks[t.id];
+          return info && info.solved;
+        }).length;
+
+        const lessonTotal = lesson.tasks.length;
+        const allSolved = lessonSolvedCount === lessonTotal && lessonTotal > 0;
+
+        const item = document.createElement("div");
+        item.className = "lesson-item";
+        item.dataset.lessonId = lesson.id;
+
+        const left = document.createElement("div");
+        left.className = "lesson-left";
+
+        const title = document.createElement("div");
+        title.className = "lesson-title";
+        title.textContent = `${index + 1}. ${lesson.title}`;
+
+        const desc = document.createElement("div");
+        desc.className = "lesson-desc";
+        desc.textContent = lesson.estimated;
+
+        const meta = document.createElement("div");
+        meta.className = "lesson-meta";
+        const pill = document.createElement("span");
+        pill.className = "pill-small";
+        pill.textContent = lesson.tags.join(" · ");
+        meta.appendChild(pill);
+
+        const progressText = document.createElement("span");
+        progressText.textContent = `${lessonSolvedCount}/${lessonTotal}`;
+        meta.appendChild(progressText);
+
+        left.appendChild(title);
+        left.appendChild(desc);
+        left.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.className = "lesson-status-icon";
+        right.textContent = allSolved ? "⭐" : "🎵";
+
+        item.appendChild(left);
+        item.appendChild(right);
+
+        item.addEventListener("click", () => selectLesson(lesson.id));
+
+        container.appendChild(item);
+      });
+
+      highlightCurrentLesson();
+    }
+
+    function highlightCurrentLesson() {
+      document.querySelectorAll(".lesson-item").forEach((el) => {
+        if (el.dataset.lessonId === currentLessonId) {
+          el.classList.add("active");
+        } else {
+          el.classList.remove("active");
+        }
+      });
+    }
+
+    function selectLesson(lessonId) {
+      currentLessonId = lessonId;
+      highlightCurrentLesson();
+
+      const lesson = COURSE.lessons.find((l) => l.id === lessonId);
+      if (!lesson) return;
+
+      // Теория
+      document.getElementById("lesson-title").textContent = lesson.title;
+      document.getElementById("lesson-theory").innerHTML = lesson.theory;
+      document.getElementById(
+        "lesson-badge"
+      ).textContent = `теория · ${lesson.tasks.length} задач`;
+
+      // Список задач
+      const tasksContainer = document.getElementById("tasks-list");
+      tasksContainer.innerHTML = "";
+      lesson.tasks.forEach((task, idx) => {
+        const item = document.createElement("div");
+        item.className = "task-item";
+        item.dataset.taskId = task.id;
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent = `${idx + 1}. ${task.title}`;
+
+        const desc = document.createElement("div");
+        desc.className = "task-desc";
+        desc.textContent = task.description;
+
+        const meta = document.createElement("div");
+        meta.className = "task-meta";
+        const difficulty = document.createElement("span");
+        difficulty.textContent = task.difficulty;
+        const recap =
+          task.recap && task.recap.length
+            ? document.createElement("span")
+            : null;
+        if (recap) {
+          recap.textContent = `повтор: ${task.recap.join(", ")}`;
+        }
+
+        meta.appendChild(difficulty);
+        if (recap) meta.appendChild(recap);
+
+        left.appendChild(title);
+        left.appendChild(desc);
+        left.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.style.fontSize = "16px";
+        const info = progress.tasks[task.id];
+        right.textContent = info && info.solved ? "✅" : "⏳";
+
+        item.appendChild(left);
+        item.appendChild(right);
+
+        item.addEventListener("click", () => selectTask(task.id));
+
+        tasksContainer.appendChild(item);
+      });
+
+      document.getElementById(
+        "lesson-tasks-badge"
+      ).textContent = `${lesson.tasks.length} задач`;
+      // Автовыбор первой задачи урока
+      if (lesson.tasks[0]) {
+        selectTask(lesson.tasks[0].id);
+      } else {
+        selectTask(null);
+      }
+    }
+
+    function highlightCurrentTask() {
+      document.querySelectorAll(".task-item").forEach((el) => {
+        if (el.dataset.taskId === currentTaskId) {
+          el.classList.add("active");
+        } else {
+          el.classList.remove("active");
+        }
+      });
+    }
+
+    function selectTask(taskId) {
+      currentTaskId = taskId;
+      lastTestsPassed = false;
+      updateTestsStatus("neutral", "Тесты ещё не запускались");
+      highlightCurrentTask();
+
+      const editor = document.getElementById("code-editor");
+      const runBtn = document.getElementById("run-code-btn");
+      const testsBtn = document.getElementById("run-tests-btn");
+      const submitBtn = document.getElementById("submit-task-btn");
+
+      if (!taskId) {
+        editor.value = "";
+        editor.placeholder = "# Выбери задачу, чтобы увидеть стартовый код";
+        runBtn.disabled = true;
+        testsBtn.disabled = true;
+        submitBtn.disabled = true;
+        document.getElementById("current-task-label").textContent =
+          "Задача не выбрана";
+        return;
+      }
+
+      const lesson = COURSE.lessons.find((l) => l.id === currentLessonId);
+      if (!lesson) return;
+      const task = lesson.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+
+      document.getElementById("current-task-label").textContent = task.title;
+
+      const info = progress.tasks[task.id];
+      if (info && info.code) {
+        editor.value = info.code;
+      } else {
+        editor.value = task.starterCode;
+      }
+
+      runBtn.disabled = false;
+      testsBtn.disabled = false;
+      submitBtn.disabled = !(info && info.solved);
+
+      if (info && info.solved) {
+        updateTestsStatus("ok", "Ранее зачтено ✅");
+      }
+
+      document.getElementById("output").textContent =
+        "Тут будет вывод твоей программы и результаты тестов.";
+    }
+
+    function updateTestsStatus(status, text) {
+      const container = document.getElementById("tests-status");
+      const dot = container.querySelector(".status-dot");
+      const label = container.querySelector("span:last-child");
+
+      dot.classList.remove("ok", "bad");
+      if (status === "ok") dot.classList.add("ok");
+      if (status === "bad") dot.classList.add("bad");
+      label.textContent = text;
+    }
+
+    // ==== PYODIDE (Python в браузере) ====
+
+    let pyodide = null;
+    let pyodideReady = false;
+
+    async function initPyodide() {
+      try {
+        pyodide = await loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/",
+        });
+        await pyodide.runPythonAsync("import sys, io");
+        pyodideReady = true;
+      } catch (e) {
+        console.error("Ошибка загрузки Pyodide:", e);
+        alert(
+          "Не удалось загрузить Pyodide (Python в браузере). Проверь интернет или открой страницу через GitHub Pages/HTTP."
+        );
+      } finally {
+        document.getElementById("loader").classList.remove("active");
+      }
+    }
+
+    async function runUserCode(code) {
+      if (!pyodideReady) {
+        return { ok: false, output: "Pyodide ещё не загрузился." };
+      }
+      try {
+        await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+`);
+        await pyodide.runPythonAsync(code);
+        const output = pyodide.runPython("sys.stdout.getvalue()");
+        return { ok: true, output };
+      } catch (err) {
+        let output = "";
+        try {
+          output = pyodide.runPython("sys.stdout.getvalue()");
+        } catch (_) {}
+        return {
+          ok: false,
+          output:
+            (output || "") +
+            "\\n\\nОшибка Python: " +
+            (err && err.message ? err.message : String(err)),
+        };
+      }
+    }
+
+    async function runTestsForTask(task, code) {
+      if (!pyodideReady) {
+        return { passed: false, output: "Pyodide ещё не загрузился." };
+      }
+      try {
+        await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+`);
+        // Сначала выполняем пользовательский код
+        await pyodide.runPythonAsync(code);
+        // Затем — тесты
+        await pyodide.runPythonAsync(task.tests);
+        const output = pyodide.runPython("sys.stdout.getvalue()");
+        return { passed: true, output };
+      } catch (err) {
+        let output = "";
+        try {
+          output = pyodide.runPython("sys.stdout.getvalue()");
+        } catch (_) {}
+        return {
+          passed: false,
+          output:
+            (output || "") +
+            "\\n\\nОшибка тестов: " +
+            (err && err.message ? err.message : String(err)),
+        };
+      }
+    }
+
+    // ==== ОБРАБОТЧИКИ КНОПОК ====
+
+    function setupButtons() {
+      const runBtn = document.getElementById("run-code-btn");
+      const testsBtn = document.getElementById("run-tests-btn");
+      const submitBtn = document.getElementById("submit-task-btn");
+      const clearOutBtn = document.getElementById("clear-output-btn");
+      const editor = document.getElementById("code-editor");
+      const outputEl = document.getElementById("output");
+
+      runBtn.addEventListener("click", async () => {
+        if (!currentTaskId) return;
+        const code = editor.value;
+        outputEl.textContent = "Запуск кода...";
+        const res = await runUserCode(code);
+        outputEl.textContent = res.output || "(нет вывода)";
+        updateTestsStatus(
+          res.ok ? "neutral" : "bad",
+          res.ok ? "Код выполнен" : "Ошибка при выполнении"
+        );
+      });
+
+      testsBtn.addEventListener("click", async () => {
+        if (!currentTaskId || !currentLessonId) return;
+        const lesson = COURSE.lessons.find((l) => l.id === currentLessonId);
+        if (!lesson) return;
+        const task = lesson.tasks.find((t) => t.id === currentTaskId);
+        if (!task) return;
+
+        const code = editor.value;
+        outputEl.textContent = "Запускаем тесты...";
+        const res = await runTestsForTask(task, code);
+        outputEl.textContent = res.output || "(нет вывода)";
+
+        if (res.passed) {
+          lastTestsPassed = true;
+          updateTestsStatus("ok", "Все тесты пройдены ✅");
+          // Сохраняем код в прогрессе
+          if (!progress.tasks[currentTaskId]) {
+            progress.tasks[currentTaskId] = { solved: false, code: "" };
+          }
+          progress.tasks[currentTaskId].code = code;
+          saveProgress(progress);
+          // Разрешаем отправку на зачёт
+          submitBtn.disabled = false;
+        } else {
+          lastTestsPassed = false;
+          updateTestsStatus(
+            "bad",
+            "Тесты не пройдены. Смотри вывод справа."
+          );
+        }
+      });
+
+      submitBtn.addEventListener("click", () => {
+        if (!currentTaskId || !lastTestsPassed) {
+          alert(
+            "Сначала пройди все тесты для задачи. После успешного запуска тестов кнопка станет осмысленной 🙂"
+          );
+          return;
+        }
+        if (!progress.tasks[currentTaskId]) {
+          progress.tasks[currentTaskId] = { solved: false, code: "" };
+        }
+        progress.tasks[currentTaskId].solved = true;
+        progress.tasks[currentTaskId].code = editor.value;
+        saveProgress(progress);
+        updateGlobalProgressUI();
+        renderLessonsList();
+        highlightCurrentLesson();
+        highlightCurrentTask();
+        updateTestsStatus("ok", "Задача зачтена ✅");
+
+        alert("Зачёт сохранён в этом браузере. Можно двигаться дальше! 🎉");
+      });
+
+      clearOutBtn.addEventListener("click", () => {
+        outputEl.textContent =
+          "Тут будет вывод твоей программы и результаты тестов.";
+      });
+
+      // Ctrl+Enter — запуск кода
+      editor.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          runBtn.click();
+        }
+      });
+    }
+
+    // ==== ИНИЦИАЛИЗАЦИЯ ====
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderLessonsList();
+      updateGlobalProgressUI();
+      setupButtons();
+      initPyodide();
+    });
+  </script>
+</body>
+</html>
