@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <title>Гитарный курс для программистов</title>
+  <title>Курс Python: игры, кино и код</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root {
@@ -698,17 +698,17 @@
   <div id="loader" class="active">
     <div class="loader-inner">
       <div style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;">
-        <span style="font-size:18px;">🎸</span>
+        <span style="font-size:18px;">🐍</span>
         <span>Загружаем Python-движок в браузер…</span>
       </div>
       <div style="font-size:12px;color:#9ca3af;">
-        Это как загрузочный экран в игре: подождём немного, и можно будет писать код прямо здесь.
+        Как загрузочный экран в игре: чуть подождать — и можно писать код прямо здесь.
       </div>
       <div class="loader-bar">
         <div class="loader-bar-fill"></div>
       </div>
       <div style="font-size:11px;color:#6b7280;">
-        Если загрузка долго не идёт: проверь интернет или открой файл через GitHub Pages/HTTP, а не как
+        Если загрузка не идёт: проверь интернет или открой файл через GitHub Pages/HTTP, а не как
         <code>file://</code>.
       </div>
     </div>
@@ -717,10 +717,10 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="logo">G</div>
+        <div class="logo">Py</div>
         <div class="brand-title">
-          <h1>Гитара для программистов</h1>
-          <span>Интерактивный курс с Python-задачами</span>
+          <h1>Python: игры, кино и код</h1>
+          <span>Интерактивный курс с нуля для разработчика</span>
         </div>
       </div>
       <div class="header-right">
@@ -740,7 +740,7 @@
         <div class="sidebar-section-title">Прогресс</div>
         <div class="progress-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span>Курс прохожу как side-quest</span>
+            <span>Этот курс — твой сюжетный квест</span>
             <span style="font-size:12px;">🎯</span>
           </div>
           <div class="progress-bar">
@@ -767,23 +767,23 @@
                 </div>
                 <div class="mini-tags">
                   <span>🎬 игры и кино</span>
-                  <span>🎸 гитара</span>
                   <span>🐍 Python</span>
+                  <span>🧠 навыки разработчика</span>
                 </div>
               </div>
               <div class="theory-text" id="lesson-theory">
                 <p>
-                  Этот курс строит гитару как систему, понятную программисту: струны — как индексы в массиве,
-                  аккорды — как структуры данных, ритм — как цикл с таймером.
+                  Этот курс строит Python как игру: переменные — это характеристики персонажа, функции — его умения,
+                  списки и словари — инвентарь и база NPC.
                 </p>
                 <p>
-                  Выбирай урок слева, читай теорию, а затем решай задачи внизу, прогоняя свои решения через
-                  тесты.
+                  Выбирай урок слева, читай теорию, а потом решай задачи внизу. Проверяй код на выводе, 
+                  прогоняй автотесты и отправляй задачи на зачёт.
                 </p>
                 <div class="theory-highlight">
-                  Представь, что ты герой вроде Элли из <strong>The Last of Us</strong> или Джонни Сильверхэнд
-                  из <strong>Cyberpunk 2077</strong>: гитара — твой инструмент, а код — это твой Dev-консоль.
-                  Здесь ты прокачиваешь оба навыка сразу.
+                  Вспомни, как в <strong>The Witcher</strong> или <strong>Mass Effect</strong> твой выбор влияет на
+                  сюжет. Здесь то же самое: твой код меняет поведение «мира». Мы будем смотреть на Python глазами
+                  гейм-дизайнера и сценариста фильмов.
                 </div>
               </div>
             </div>
@@ -803,8 +803,8 @@
               </div>
               <div class="tasks-list" id="tasks-list">
                 <div style="font-size:12px;color:#9ca3af;">
-                  Сначала выбери урок слева. Здесь появятся задачи: каждая — как маленький квест. Решай их
-                  внизу в редакторе.
+                  Сначала выбери урок слева. Здесь появятся задачи: каждая — маленький квест. 
+                  Решай их в редакторе кода внизу.
                 </div>
               </div>
             </div>
@@ -866,11 +866,10 @@
 
     <footer>
       <div>
-        Курс создан как личный тренажёр: можно проходить по кругу, возвращаясь к задачам — как к любимым уровням
-        в игре.
+        Курс задуман как личный тренажёр: можно возвращаться к задачам, как к любимым уровням в игре.
       </div>
       <div>
-        Прогресс сохраняется в браузере (localStorage). Можно смело закрывать вкладку — зачёты не пропадут.
+        Прогресс сохраняется в браузере (localStorage) — зачёты не пропадут между сессиями.
       </div>
     </footer>
   </div>
@@ -882,425 +881,532 @@
     // ==== ДАННЫЕ КУРСА ====
 
     const COURSE = {
-      title: "Гитара для программистов",
+      title: "Python: игры, кино и код",
       lessons: [
         {
           id: "lesson1",
-          title: "Урок 1. Как устроена гитара (структура) + ритм",
+          title: "Урок 1. Переменные, типы и выражения",
           estimated: "30–40 мин",
-          tags: ["основа", "ритм", "гитара"],
+          tags: ["основа", "переменные", "типы"],
           theory: `
-<p><strong>Гитара как структура данных.</strong></p>
+<p><strong>Переменные как характеристики персонажа.</strong></p>
 <p>
-Классическая гитара — это 6 струн. Программисту удобно думать о них как о массиве длины 6.
-Но есть нюанс: гитаристы считают струны снизу вверх:
+В игре у персонажа есть здоровье, мана, опыт, уровень. В фильме — возраст героя, бюджет фильма, рейтинг.
+В Python всё это — <strong>переменные</strong>.
 </p>
 <ul>
-  <li><strong>1-я струна</strong> — самая тонкая, самая нижняя;</li>
-  <li><strong>6-я струна</strong> — самая толстая, сверху.</li>
+  <li><code>int</code> — целые числа: здоровье, уровень, количество зёрен кофе;</li>
+  <li><code>float</code> — дробные числа: рейтинг фильма 8.7, шанс крит-удара 0.25;</li>
+  <li><code>str</code> — строки: реплики персонажей, названия квестов;</li>
+  <li><code>bool</code> — логические значения: жив ли персонаж, выполнен ли квест.</li>
 </ul>
 <p>
-Представь билд персонажа в игре: у него есть 6 основых параметров. Меняя каждый параметр (струну),
-ты меняешь результат — звук аккорда.
-</p>
-<p><strong>Лады как индексы.</strong></p>
-<p>
-Лады — это вертикальные «деления» на грифе. 0 лад — открытая струна, 1-й лад — первый за порожком и т.д.
-Похоже на индексы в массиве: 0, 1, 2…
-</p>
-<p><strong>Ритм как цикл.</strong></p>
-<p>
-Большинство рок/поп песен идут в размере <strong>4/4</strong> — это как игровой цикл из четырёх тактов:
-удар — раз, два, три, четыре, снова.
-Вспомни любую сцену, где герой играет на гитаре (Элли в <em>The Last of Us</em> или Мигель в
-<em>Coco</em>): рука двигается как чёткий цикл.
+Представь, что ты проектируешь HUD в игре: все цифры на экране — это значения переменных,
+в коде которых легко ошибиться, если не понимать типы.
 </p>
 <div class="theory-highlight">
-  <strong>Связь с кодом:</strong> сейчас задачи будут про индексацию, циклы и базовую математику. 
-  Всё это напрямую ляжет на реальные приёмы игры: счёт долей, длина нот, тайминг ударов.
+  <strong>Задачи урока:</strong> мы посчитаем урон по боссу, соберём строку диалога и 
+  вычислим рейтинг фильма по отзывам — всё через переменные и простые выражения.
 </div>
 `,
           tasks: [
             {
               id: "lesson1_task1",
-              title: "Соседняя струна (циклический массив)",
+              title: "Урон по боссу",
               description:
-                "Представь, что ты перелезаешь по струнам как по кольцевому массиву: после 6-й снова идёт 1-я.",
+                "Считаем урон, который наносит персонаж боссу, как в RPG.",
               difficulty: "легко",
               recap: [],
-              starterCode: `def next_string(string_number: int) -> int:
-    \"\"\"Возвращает номер соседней струны сверху.
-    Струны считаются 1..6. После 6-й снова идёт 1-я.
-    
+              starterCode: `def damage_after_armor(base_damage: int, armor: int) -> int:
+    \"\"\"Возвращает урон по боссу после брони.
+
+    base_damage — базовый урон персонажа
+    armor       — броня босса (целое число урона, который поглощается)
+
+    Урон не может быть отрицательным. Если броня больше базового урона, верни 0.
+
     Примеры:
-    >>> next_string(1)
-    2
-    >>> next_string(6)
-    1
+    >>> damage_after_armor(100, 30)
+    70
+    >>> damage_after_armor(50, 80)
+    0
     \"\"\"
-    # Напиши решение:
-    # 1. Проверь, что string_number в диапазоне 1..6 (можно не делать строгую валидацию)
-    # 2. Верни следующую струну. Если была 6 — верни 1.
+    # Напиши формулу: базовый урон минус броня, но минимум 0.
     pass
 `,
               tests: `
-def test_next_string():
-    assert next_string(1) == 2
-    assert next_string(2) == 3
-    assert next_string(5) == 6
-    assert next_string(6) == 1
-    print("Все тесты для next_string пройдены!")
+def test_damage_after_armor():
+    assert damage_after_armor(100, 30) == 70
+    assert damage_after_armor(50, 80) == 0
+    assert damage_after_armor(0, 10) == 0
+    assert damage_after_armor(42, 0) == 42
+    print("Все тесты для damage_after_armor пройдены!")
 
-test_next_string()
+test_damage_after_armor()
 `,
             },
             {
               id: "lesson1_task2",
-              title: "Длительность ноты в долях такта",
+              title: "Реплика персонажа",
               description:
-                "Как в саундтреках к играм: каждая нота занимает определённую долю такта.",
-              difficulty: "средне",
+                "Собираем строку диалога, как в cut-scene игры или сцене фильма.",
+              difficulty: "легко",
               recap: [],
-              starterCode: `def duration_to_beats(symbol: str, base: int = 4) -> float:
-    \"\"\"Преобразует обозначение длительности в количество долей такта.
+              starterCode: `def make_dialogue_line(character: str, phrase: str) -> str:
+    \"\"\"Возвращает строку диалога вида:
 
-    symbol:
-      "w"  — целая нота (1 такт)
-      "h"  — половинная (1/2 такта)
-      "q"  — четвертная (1/4 такта)
-      "e"  — восьмая (1/8 такта)
-      "s"  — шестнадцатая (1/16 такта)
+    [Имя]: "фраза"
 
-    base — знаменатель размера (по умолчанию 4, как в 4/4).
-    Возвращаемое значение — сколько долей (четвертных) занимает нота в размере base.
-
-    Подсказка: в размере 4/4 целая нота = 4 доли (четверти), половинная = 2, четверть = 1 и т.д.
+    Пример:
+    >>> make_dialogue_line("Геральт", "Ведьмаков не существует.")
+    '[Геральт]: "Ведьмаков не существует."'
     \"\"\"
-    # Напиши логику через словарь map или if/elif.
+    # Используй f-строки или конкатенацию.
     pass
 `,
               tests: `
-def test_duration_to_beats():
-    assert duration_to_beats("w") == 4.0  # целая нота = 4 четверти
-    assert duration_to_beats("h") == 2.0
-    assert duration_to_beats("q") == 1.0
-    assert duration_to_beats("e") == 0.5
-    assert duration_to_beats("s") == 0.25
-    print("Все тесты для duration_to_beats пройдены!")
+def test_make_dialogue_line():
+    assert make_dialogue_line("Геральт", "Ведьмаков не существует.") == '[Геральт]: "Ведьмаков не существует."'
+    assert make_dialogue_line("Элли", "Я умею играть на гитаре.") == '[Элли]: "Я умею играть на гитаре."'
+    print("Все тесты для make_dialogue_line пройдены!")
 
-test_duration_to_beats()
+test_make_dialogue_line()
 `,
             },
             {
               id: "lesson1_task3",
-              title: "Метроном: тайминги кликов",
+              title: "Рейтинг фильма по отзывам",
               description:
-                "Как в тренировочном режиме в игре: считаем, когда именно должен щёлкать метроном.",
+                "Считаем среднюю оценку фильма по трём отзывам зрителей.",
               difficulty: "средне",
-              recap: ["арифметика времени"],
-              starterCode: `def metronome_clicks(bpm: int, bars: int) -> list[float]:
-    \"\"\"Возвращает список временных отметок (в секундах) для кликов метронома.
+              recap: ["арифметика"],
+              starterCode: `def movie_rating(a: float, b: float, c: float) -> float:
+    \"\"\"Возвращает средний рейтинг фильма по трём оценкам зрителей.
 
-    bpm  — удары в минуту (beats per minute)
-    bars — количество тактов. Считаем, что размер 4/4 (4 удара в такте).
-
-    Подсказка:
-      - Длительность одного удара (четверти) = 60 / bpm секунд.
-      - Всего ударов = bars * 4.
-      - Первый удар считается в 0.0 секунд.
+    Пример:
+    >>> movie_rating(8.0, 9.0, 7.0)
+    8.0
     \"\"\"
-    # Например: bpm = 60, bars = 1 -> [0.0, 1.0, 2.0, 3.0]
+    # Найди среднее арифметическое трёх чисел.
     pass
 `,
               tests: `
 def almost_equal(a, b, eps=1e-6):
     assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
 
-def test_metronome_clicks():
-    res = metronome_clicks(60, 1)
-    assert len(res) == 4
-    for i, v in enumerate(res):
-        almost_equal(v, float(i))
+def test_movie_rating():
+    almost_equal(movie_rating(8.0, 9.0, 7.0), 8.0)
+    almost_equal(movie_rating(10.0, 10.0, 10.0), 10.0)
+    almost_equal(movie_rating(5.5, 6.5, 7.5), 6.5)
+    print("Все тесты для movie_rating пройдены!")
 
-    res2 = metronome_clicks(120, 2)
-    # 120 bpm -> шаг 0.5 секунды, 2 такта по 4 удара = 8 кликов
-    assert len(res2) == 8
-    almost_equal(res2[0], 0.0)
-    almost_equal(res2[1], 0.5)
-    almost_equal(res2[-1], 3.5)
-    print("Все тесты для metronome_clicks пройдены!")
-
-test_metronome_clicks()
+test_movie_rating()
 `,
             },
           ],
         },
         {
           id: "lesson2",
-          title: "Урок 2. Аккорды как структуры данных",
+          title: "Урок 2. Условия и циклы: логика квестов",
           estimated: "35–45 мин",
-          tags: ["аккорды", "структуры данных"],
+          tags: ["if", "циклы", "логика"],
           theory: `
-<p><strong>Аккорды как объекты.</strong></p>
+<p><strong>Условия как развилки сюжета.</strong></p>
 <p>
-Аккорд — это набор звуков, сыгранных одновременно. На гитаре это комбинация струн и ладов.
-Очень удобно представить аккорд как структуру данных: список или словарь.
+В играх и фильмах постоянно есть выбор: войти ли в запретный замок, сказать ли правду персонажу,
+открыть ли дверь. В коде это <strong>if / elif / else</strong>.
 </p>
-<ul>
-  <li>Мажорные и минорные аккорды — как разные классы одного типа;</li>
-  <li>Power-chord (квинта) — минималистичный билд: только корень и квинта, как у гитаристов в рок-играх.</li>
-</ul>
+<p><strong>Циклы как фарм и повторы.</strong></p>
 <p>
-Вспомни, как в <em>Guitar Hero</em> или ритм-играх цвета кнопок соответствуют струнам/позициям.
-В реальной гитаре у тебя те же данные — только на физическом грифе.
+Фармить опыт в игре, крутить гачу, пересматривать любимую сцену — всё это повторение действий.
+В Python за это отвечают <strong>for</strong> и <strong>while</strong>.
 </p>
 <div class="theory-highlight">
-  <strong>Связь с кодом:</strong> мы будем представлять аккорды как списки и словари, 
-  реализовывать power-chord и транспозицию прогрессий — всё это поможет видеть музыку как 
-  данные, а не магию.
+  В задачах мы проверим, пускает ли игра персонажа в подземелье, посчитаем добычу из списка лута 
+  и симулируем несколько ходов боя — как в пошаговой RPG.
 </div>
 `,
           tasks: [
             {
               id: "lesson2_task1",
-              title: "Power-chord на двух струнах",
+              title: "Можно ли войти в подземелье?",
               description:
-                "Строим квинтовый аккорд (power-chord), как в рок/метал-сценах из игр и фильмов.",
-              difficulty: "средне",
-              recap: ["лады", "струны"],
-              starterCode: `def power_chord(root_fret: int) -> list[tuple[int, int]]:
-    \"\"\"Строит power-chord (квинта) на 5 и 6 струне.
+                "Проверяем, пускает ли игра персонажа в подземелье по уровню и ключу.",
+              difficulty: "легко",
+              recap: ["if"],
+              starterCode: `def can_enter_dungeon(level: int, has_key: bool) -> bool:
+    \"\"\"Возвращает True, если игрок может войти в подземелье.
 
-    Возвращает список из пар (string_number, fret_number), который нужно зажать:
-      - 6 струна: лад root_fret
-      - 5 струна: лад root_fret + 2
+    Правила:
+      - уровень должен быть не меньше 10
+      - если уровень меньше 15, нужен ключ
+      - если уровень 15 и больше, ключ не нужен
 
-    Пример:
-    >>> power_chord(3)
-    [(6, 3), (5, 5)]
+    Примеры:
+    >>> can_enter_dungeon(9, True)
+    False
+    >>> can_enter_dungeon(10, False)
+    False
+    >>> can_enter_dungeon(12, True)
+    True
+    >>> can_enter_dungeon(20, False)
+    True
     \"\"\"
-    # Верни список из двух кортежей.
+    # Используй if/elif/else.
     pass
 `,
               tests: `
-def test_power_chord():
-    assert power_chord(3) == [(6, 3), (5, 5)]
-    assert power_chord(0) == [(6, 0), (5, 2)]
-    assert power_chord(7) == [(6, 7), (5, 9)]
-    print("Все тесты для power_chord пройдены!")
+def test_can_enter_dungeon():
+    assert can_enter_dungeon(9, False) is False
+    assert can_enter_dungeon(9, True) is False
+    assert can_enter_dungeon(10, False) is False
+    assert can_enter_dungeon(10, True) is True
+    assert can_enter_dungeon(14, True) is True
+    assert can_enter_dungeon(14, False) is False
+    assert can_enter_dungeon(15, False) is True
+    assert can_enter_dungeon(30, True) is True
+    print("Все тесты для can_enter_dungeon пройдены!")
 
-test_power_chord()
+test_can_enter_dungeon()
 `,
             },
             {
               id: "lesson2_task2",
-              title: "Прогрессия аккордов как список",
+              title: "Считаем золото из списка лута",
               description:
-                "Прогрессия — как список шагов в квесте: идём по аккордам последовательно.",
+                "Суммируем золото из списка предметов, как после рейда в подземелье.",
               difficulty: "средне",
-              recap: ["списки", "циклы"],
-              starterCode: `def transpose_progression(prog: list[int], steps: int) -> list[int]:
-    \"\"\"Транспонирует прогрессию аккордов на заданное количество полутонов (ладов).
+              recap: ["for", "списки"],
+              starterCode: `def total_gold(loot: list[int]) -> int:
+    \"\"\"Возвращает общее количество золота из списка добычи.
 
-    prog   — список ладов (например, [0, 3, 5, 7])
-    steps  — на сколько ладов сдвинуть (может быть отрицательным)
+    Каждый элемент списка — количество золота в одном сундуке.
 
     Пример:
-    >>> transpose_progression([0, 3, 5, 7], 2)
-    [2, 5, 7, 9]
+    >>> total_gold([10, 5, 0, 20])
+    35
     \"\"\"
-    # Верни новый список, не меняя исходный.
+    # Используй цикл for и сумму.
     pass
 `,
               tests: `
-def test_transpose_progression():
-    assert transpose_progression([0, 3, 5, 7], 2) == [2, 5, 7, 9]
-    assert transpose_progression([0, 3, 5, 7], -2) == [-2, 1, 3, 5]
-    base = [1, 4, 6]
-    res = transpose_progression(base, 0)
-    assert res == base and res is not base, "Должен быть новый список"
-    print("Все тесты для transpose_progression пройдены!")
+def test_total_gold():
+    assert total_gold([]) == 0
+    assert total_gold([10]) == 10
+    assert total_gold([10, 5, 0, 20]) == 35
+    assert total_gold([100, -10, 5]) == 95  # вдруг штрафы :)
+    print("Все тесты для total_gold пройдены!")
 
-test_transpose_progression()
+test_total_gold()
 `,
             },
             {
               id: "lesson2_task3",
-              title: "Карта минут практики по дням",
+              title: "Симуляция ходов боя",
               description:
-                "Как расписание тренировок персонажа: сколько минут играешь в каждый день недели.",
+                "Считаем, сколько ходов нужно, чтобы герой победил врага с заданным HP.",
               difficulty: "средне",
-              recap: ["dict"],
-              starterCode: `def practice_plan(minutes_per_day: int) -> dict:
-    \"\"\"Создаёт словарь с планом практики на неделю.
+              recap: ["while", "арифметика"],
+              starterCode: `def turns_to_defeat(enemy_hp: int, damage_per_turn: int) -> int:
+    \"\"\"Считает, за сколько ходов герой победит врага.
 
-    Ключи: названия дней недели (по-английски): 
-      "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+    enemy_hp        — здоровье врага
+    damage_per_turn — урон за ход (постоянный)
 
-    Значения: сколько минут играть в каждый день.
-    Для простоты считаем, что в каждый день одинаково.
+    Если урон <= 0, верни большое число, например 10**9.
 
     Пример:
-    >>> practice_plan(20)["Mon"]
-    20
+    >>> turns_to_defeat(100, 40)
+    3  # 40 + 40 + 40 >= 100
     \"\"\"
-    # Верни dict с семью ключами.
+    # Используй цикл while и счётчик ходов.
     pass
 `,
               tests: `
-def test_practice_plan():
-    plan = practice_plan(20)
-    assert set(plan.keys()) == {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
-    assert all(v == 20 for v in plan.values())
-    plan2 = practice_plan(0)
-    assert all(v == 0 for v in plan2.values())
-    print("Все тесты для practice_plan пройдены!")
+def test_turns_to_defeat():
+    assert turns_to_defeat(100, 40) == 3
+    assert turns_to_defeat(90, 30) == 3
+    assert turns_to_defeat(1, 1) == 1
+    assert turns_to_defeat(0, 10) == 0
+    assert turns_to_defeat(50, 0) == 10**9
+    assert turns_to_defeat(50, -5) == 10**9
+    print("Все тесты для turns_to_defeat пройдены!")
 
-test_practice_plan()
+test_turns_to_defeat()
 `,
             },
           ],
         },
         {
           id: "lesson3",
-          title: "Урок 3. Повторение: ритм, структуры, тренировки",
+          title: "Урок 3. Функции, списки и словари: инвентарь и NPC",
           estimated: "40–50 мин",
-          tags: ["повторение", "микс тем"],
+          tags: ["функции", "списки", "словари"],
           theory: `
-<p><strong>Повторение — как New Game+.</strong></p>
+<p><strong>Функции как способности героя.</strong></p>
 <p>
-В кино и играх герой часто возвращается к одной и той же теме, но на новом уровне: 
-новые аранжировки, новые вариации импровизаций.
-Так же и здесь: мы смешиваем ритм, аккорды и тренировки в общие задачи.
+В играх у персонажа есть скиллы: лечить, бить, бафать. В коде — функции: маленькие 
+повторно используемые куски логики.
 </p>
+<p><strong>Списки и словари как инвентарь и база NPC.</strong></p>
+<ul>
+  <li>Список — упорядоченный набор: предметы в инвентаре, кадры сцены;</li>
+  <li>Словарь — ключ-значение: имя NPC → уровень доверия, id предмета → его описание.</li>
+</ul>
 <p>
-Ты уже знаешь, как считать доли, строить power-chord и хранить расписание практики.
-Теперь проверим, насколько легко комбинировать эти идеи.
+Вспомни, как в RPG у тебя меню с инвентарём и отдельная вкладка с персонажами. 
+Мы сделаем что-то похожее, только в Python.
 </p>
 <div class="theory-highlight">
-  <strong>Совет по прохождению:</strong> делай задачи не только «на зачёт», 
-  но и ради ощущений. Меняй числа, придумывай свои прогрессии, играйся с кодом —
-  как будто меняешь билд персонажа.
+  В задачах мы будем работать с инвентарём, списком фильмов и базой сохранений игр.
+  Параллельно закрепим функции и передачу аргументов.
 </div>
 `,
           tasks: [
             {
               id: "lesson3_task1",
-              title: "Суммарное время ритмического рисунка",
+              title: "Добавление предмета в инвентарь",
               description:
-                "Комбинируем знание длительностей: считаем, сколько долей занимает весь рисунок.",
-              difficulty: "средне+",
-              recap: ["lesson1_task2"],
-              starterCode: `def pattern_duration(pattern: list[str]) -> float:
-    \"\"\"Считает суммарную длительность ритмического рисунка в долях.
+                "Работаем со списком предметов как с инвентарём персонажа.",
+              difficulty: "легко",
+              recap: ["списки", "функции"],
+              starterCode: `def add_item(inventory: list[str], item: str) -> list[str]:
+    \"\"\"Возвращает новый список инвентаря с добавленным предметом.
 
-    pattern — список символов длительностей (\"w\", \"h\", \"q\", \"e\", \"s\")
+    Важно: не изменяй исходный список, создай копию.
 
-    Используй функцию duration_to_beats из первого урока (можно скопировать её сюда).
+    Пример:
+    >>> inv = ["меч", "щит"]
+    >>> new_inv = add_item(inv, "зелье")
+    >>> new_inv
+    ['меч', 'щит', 'зелье']
+    >>> inv
+    ['меч', 'щит']
     \"\"\"
-    # Реализуй сумму длительностей.
+    # Создай копию списка и верни новую версию.
     pass
 `,
-              tests: `# Для этой задачи предполагается, что ты определил duration_to_beats,
-# либо скопировал её сюда из первого урока.
+              tests: `
+def test_add_item():
+    inv = ["меч", "щит"]
+    new_inv = add_item(inv, "зелье")
+    assert new_inv == ["меч", "щит", "зелье"]
+    assert inv == ["меч", "щит"], "Исходный список не должен меняться"
+    inv2 = []
+    assert add_item(inv2, "лук") == ["лук"]
+    print("Все тесты для add_item пройдены!")
 
-def default_duration_to_beats(symbol: str, base: int = 4) -> float:
-    mapping = {"w": 4.0, "h": 2.0, "q": 1.0, "e": 0.5, "s": 0.25}
-    return mapping[symbol]
-
-# Если пользователь не определил duration_to_beats, используем дефолтную:
-try:
-    duration_to_beats  # type: ignore
-except NameError:
-    duration_to_beats = default_duration_to_beats  # type: ignore
-
-def almost_equal(a, b, eps=1e-6):
-    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
-
-def test_pattern_duration():
-    almost_equal(pattern_duration(["q", "q", "q", "q"]), 4.0)
-    almost_equal(pattern_duration(["h", "h"]), 4.0)
-    almost_equal(pattern_duration(["q", "e", "e"]), 2.0)
-    almost_equal(pattern_duration(["s"] * 16), 4.0)
-    print("Все тесты для pattern_duration пройдены!")
-
-test_pattern_duration()
+test_add_item()
 `,
             },
             {
               id: "lesson3_task2",
-              title: "Комбо-прогрессия с планом практики",
+              title: "Фильтрация фильмов по рейтингу",
               description:
-                "Считаем, сколько раз ты успеешь проиграть прогрессию за тренировку.",
-              difficulty: "средне+",
-              recap: ["lesson1_task3", "lesson2_task2", "lesson2_task3"],
-              starterCode: `def how_many_loops(bpm: int, bars: int, minutes: int) -> int:
-    \"\"\"Считает, сколько раз можно проиграть прогрессию за тренировку.
+                "Отбираем фильмы с высоким рейтингом, как в рекомендациях стриминга.",
+              difficulty: "средне",
+              recap: ["списки", "условия"],
+              starterCode: `def filter_movies(movies: list[tuple[str, float]], min_rating: float) -> list[str]:
+    \"\"\"Фильтрует фильмы по минимальному рейтингу.
 
-    bpm     — удары в минуту
-    bars    — длина прогрессии в тактах (размер 4/4)
-    minutes — сколько минут длится тренировка
+    movies — список кортежей (название, рейтинг)
+    Верни список названий фильмов с рейтингом >= min_rating.
 
-    Подсказка:
-      - Узнай длительность одного круга прогрессии в секундах.
-      - Переведи тренировку в секунды.
-      - Верни целое количество полных повторов (floor).
+    Пример:
+    >>> filter_movies([("Inception", 8.8), ("Movie", 6.0)], 8.0)
+    ['Inception']
     \"\"\"
-    # Можно переиспользовать идею из metronome_clicks.
+    # Используй цикл, if и список-результат.
     pass
 `,
               tests: `
-import math
+def test_filter_movies():
+    movies = [("Inception", 8.8), ("The Room", 3.7), ("Interstellar", 8.6)]
+    assert filter_movies(movies, 8.0) == ["Inception", "Interstellar"]
+    assert filter_movies(movies, 9.0) == []
+    assert filter_movies([], 5.0) == []
+    print("Все тесты для filter_movies пройдены!")
 
-def almost_equal(a, b, eps=1e-6):
-    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
-
-def how_long_one_loop(bpm: int, bars: int) -> float:
-    beat = 60.0 / bpm
-    return bars * 4 * beat
-
-def test_how_many_loops():
-    loops = how_many_loops(60, 4, 1)  # 1 минута, 4 такта по 4 удара, 60 bpm
-    # один круг прогрессии = 16 секунд -> 60 / 16 = 3.x -> 3 полных круга
-    assert loops == 3
-
-    loops2 = how_many_loops(120, 2, 5)
-    # посчитаем через эталонную функцию
-    expected = int((5 * 60) // how_long_one_loop(120, 2))
-    assert loops2 == expected
-    print("Все тесты для how_many_loops пройдены!")
-
-test_how_many_loops()
+test_filter_movies()
 `,
             },
             {
               id: "lesson3_task3",
-              title: "Еженедельный прогресс: сколько часов набрал",
+              title: "База сохранений игр",
               description:
-                "Повторяем dict: считаем, сколько суммарно часов ты отыграл за неделю.",
-              difficulty: "средне",
-              recap: ["lesson2_task3"],
-              starterCode: `def weekly_hours(plan: dict) -> float:
-    \"\"\"Считает суммарное количество часов практики за неделю.
+                "Храним и обновляем информацию о сохранениях в словаре.",
+              difficulty: "средне+",
+              recap: ["dict", "функции"],
+              starterCode: `def update_save(saves: dict, slot: int, level: int, location: str) -> dict:
+    \"\"\"Обновляет словарь сохранений и возвращает новый.
 
-    plan — словарь формата {"Mon": минуты, ...} как в practice_plan.
+    saves — словарь формата:
+      slot -> {"level": int, "location": str}
 
-    Верни количество часов (с дробной частью).
+    Если слота ещё нет — создаём его.
+    Не изменяй исходный словарь, верни копию.
+
+    Пример:
+    >>> s = {}
+    >>> new_s = update_save(s, 1, 10, "Начальная локация")
+    >>> new_s[1]["level"]
+    10
     \"\"\"
-    # Используй сумму минут и переведи в часы.
+    # Создай копию словаря и обнови данные по слоту.
     pass
 `,
               tests: `
-def test_weekly_hours():
-    plan = {"Mon": 20, "Tue": 20, "Wed": 20, "Thu": 20, "Fri": 20, "Sat": 0, "Sun": 0}
-    res = weekly_hours(plan)
-    assert abs(res - (20 * 5) / 60) < 1e-6
+def test_update_save():
+    s = {}
+    s1 = update_save(s, 1, 10, "Village")
+    assert s == {}, "Исходный словарь не должен меняться"
+    assert 1 in s1 and s1[1]["level"] == 10 and s1[1]["location"] == "Village"
 
-    plan2 = {"Mon": 60, "Tue": 60, "Wed": 60, "Thu": 60, "Fri": 60, "Sat": 60, "Sun": 60}
-    assert abs(weekly_hours(plan2) - 7.0) < 1e-6
-    print("Все тесты для weekly_hours пройдены!")
+    s2 = update_save(s1, 1, 20, "Castle")
+    assert s2[1]["level"] == 20
+    assert s1[1]["level"] == 10, "Старый словарь должен остаться прежним"
 
-test_weekly_hours()
+    s3 = update_save(s2, 2, 5, "Forest")
+    assert set(s3.keys()) == {1, 2}
+    print("Все тесты для update_save пройдены!")
+
+test_update_save()
+`,
+            },
+          ],
+        },
+        {
+          id: "lesson4",
+          title: "Урок 4. Повторение: смешиваем темы",
+          estimated: "45–60 мин",
+          tags: ["повторение", "микс тем"],
+          theory: `
+<p><strong>Повторение как New Game+.</strong></p>
+<p>
+В хорошем сериале или игре ты возвращаешься к уже знакомым персонажам и сюжетным линиям,
+но на новом уровне. Здесь так же: мы смешиваем переменные, условия, циклы, списки и словари.
+</p>
+<div class="theory-highlight">
+  В задачах этого урока придётся использовать сразу несколько идей:
+  считать баланс ресурсов, формировать отчёт по фильму и анализировать инвентарь героя.
+</div>
+`,
+          tasks: [
+            {
+              id: "lesson4_task1",
+              title: "Баланс ресурсов после квеста",
+              description:
+                "Считаем итоговый баланс золота и опыта после цепочки событий.",
+              difficulty: "средне+",
+              recap: ["переменные", "циклы", "if"],
+              starterCode: `def quest_result(events: list[tuple[str, int]]) -> dict:
+    \"\"\"Считает итоговый баланс ресурсов после списка событий.
+
+    events — список кортежей (тип, значение), где тип может быть:
+      "gold"  — изменение золота
+      "xp"    — изменение опыта
+      "death" — смерть персонажа (обнуляем золото и опыт)
+
+    Верни словарь вида {"gold": ..., "xp": ...}.
+
+    Пример:
+    >>> quest_result([("gold", 10), ("xp", 50)])
+    {'gold': 10, 'xp': 50}
+    >>> quest_result([("gold", 10), ("death", 0), ("xp", 100)])
+    {'gold': 0, 'xp': 0}
+    \"\"\"
+    # Используй переменные gold и xp и перебор списка событий.
+    pass
+`,
+              tests: `
+def test_quest_result():
+    res1 = quest_result([("gold", 10), ("xp", 50)])
+    assert res1 == {"gold": 10, "xp": 50}
+
+    res2 = quest_result([("gold", 10), ("death", 0), ("xp", 100)])
+    assert res2 == {"gold": 0, "xp": 0}
+
+    res3 = quest_result([("xp", 10), ("xp", 20), ("gold", 5)])
+    assert res3 == {"gold": 5, "xp": 30}
+
+    res4 = quest_result([("gold", 100), ("death", 0), ("gold", 5), ("xp", 10)])
+    assert res4 == {"gold": 5, "xp": 10}
+    print("Все тесты для quest_result пройдены!")
+
+test_quest_result()
+`,
+            },
+            {
+              id: "lesson4_task2",
+              title: "Отчёт по фильму",
+              description:
+                "Строим словарь с кратким отчётом по фильму по входным данным.",
+              difficulty: "средне",
+              recap: ["типизация", "dict", "арифметика"],
+              starterCode: `def movie_report(title: str, year: int, ratings: list[float]) -> dict:
+    \"\"\"Возвращает отчёт по фильму в виде словаря.
+
+    В отчёте должны быть ключи:
+      "title"   — название
+      "year"    — год
+      "votes"   — количество оценок
+      "avg"     — средний рейтинг (0, если голосов нет)
+
+    Пример:
+    >>> movie_report("Inception", 2010, [8.5, 9.0])
+    {'title': 'Inception', 'year': 2010, 'votes': 2, 'avg': 8.75}
+    \"\"\"
+    # Используй len, сумму и деление, не забывай про случай без голосов.
+    pass
+`,
+              tests: `
+def almost_equal(a, b, eps=1e-6):
+    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
+
+def test_movie_report():
+    r = movie_report("Inception", 2010, [8.5, 9.0])
+    assert r["title"] == "Inception"
+    assert r["year"] == 2010
+    assert r["votes"] == 2
+    almost_equal(r["avg"], 8.75)
+
+    r2 = movie_report("NoVotes", 2020, [])
+    assert r2["votes"] == 0
+    almost_equal(r2["avg"], 0.0)
+    print("Все тесты для movie_report пройдены!")
+
+test_movie_report()
+`,
+            },
+            {
+              id: "lesson4_task3",
+              title: "Проверка веса инвентаря",
+              description:
+                "Проверяем, не перегружен ли герой предметами (как в Skyrim).",
+              difficulty: "средне+",
+              recap: ["dict", "циклы", "условия"],
+              starterCode: `def is_overloaded(items: dict, max_weight: float) -> bool:
+    \"\"\"Проверяет, перегружен ли герой по весу инвентаря.
+
+    items — словарь формата:
+      название -> вес_предмета (float)
+
+    max_weight — максимально допустимый общий вес.
+
+    Верни True, если суммарный вес строго больше max_weight, иначе False.
+    \"\"\"
+    # Просуммируй веса и сравни с max_weight.
+    pass
+`,
+              tests: `
+def test_is_overloaded():
+    assert is_overloaded({}, 10.0) is False
+    assert is_overloaded({"меч": 3.0, "щит": 5.0}, 10.0) is False
+    assert is_overloaded({"меч": 3.0, "щит": 5.0, "руда": 3.0}, 10.0) is True
+    assert is_overloaded({"камень": 10.0}, 10.0) is False
+    print("Все тесты для is_overloaded пройдены!")
+
+test_is_overloaded()
 `,
             },
           ],
@@ -1310,7 +1416,7 @@ test_weekly_hours()
 
     // ==== ПРОГРЕСС (localStorage) ====
 
-    const STORAGE_KEY = "guitar_course_progress_v1";
+    const STORAGE_KEY = "python_game_course_progress_v1";
 
     function loadProgress() {
       try {
@@ -1412,7 +1518,7 @@ test_weekly_hours()
 
         const right = document.createElement("div");
         right.className = "lesson-status-icon";
-        right.textContent = allSolved ? "⭐" : "🎵";
+        right.textContent = allSolved ? "⭐" : "🎬";
 
         item.appendChild(left);
         item.appendChild(right);
@@ -1716,7 +1822,7 @@ sys.stdout = io.StringIO()
       submitBtn.addEventListener("click", () => {
         if (!currentTaskId || !lastTestsPassed) {
           alert(
-            "Сначала пройди все тесты для задачи. После успешного запуска тестов кнопка станет осмысленной 🙂"
+            "Сначала пройди все тесты для задачи. После успешного запуска тестов кнопка становится осмысленной 🙂"
           );
           return;
         }
@@ -1760,3 +1866,4 @@ sys.stdout = io.StringIO()
   </script>
 </body>
 </html>
+
