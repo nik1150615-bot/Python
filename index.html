@@ -306,7 +306,6 @@
       grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
       gap: 10px;
       height: calc(100% - 52px);
-      /* 52px примерно занимает step-bar */
     }
 
     aside.sidebar {
@@ -598,12 +597,52 @@
 
     .content-bottom {
       flex: 1;
-      min-height: 220px;
-      max-height: 340px;
+      min-height: 260px;
+      max-height: 380px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
+
+    /* Карточка подробного задания */
+
+    .task-details-card {
+      background: rgba(15, 23, 42, 0.99);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 8px 10px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .task-details-title {
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .task-details-title span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .task-details-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .task-details-body ul {
+      margin: 4px 0 4px 16px;
+      padding-left: 0;
+    }
+
+    /* Редактор и вывод */
 
     .editor-toolbar {
       display: flex;
@@ -674,16 +713,40 @@
       border-bottom: 1px solid rgba(15, 23, 42, 0.9);
     }
 
+    /* Обёртка редактора с номерами строк */
+
+    .code-editor-wrapper {
+      flex: 1;
+      display: flex;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 13px;
+      background: radial-gradient(circle at top, #000000, #020617);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .line-numbers {
+      width: 46px;
+      padding: 10px 6px 10px 8px;
+      text-align: right;
+      border-right: 1px solid rgba(31, 41, 55, 0.9);
+      background: #020617;
+      color: #4b5563;
+      user-select: none;
+      white-space: pre;
+      overflow: hidden;
+    }
+
     textarea#code-editor {
       flex: 1;
       border: none;
       resize: none;
-      padding: 10px;
-      background: radial-gradient(circle at top, #000000, #020617);
-      color: var(--text);
-      font-family: "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
-        "Courier New", monospace;
-      font-size: 13px;
+      padding: 10px 10px 10px 8px;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
       line-height: 1.3;
       outline: none;
       tab-size: 4;
@@ -841,12 +904,8 @@
     }
 
     @keyframes loader-anim {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(50%);
-      }
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(50%); }
     }
 
     /* REVIEW VIEW */
@@ -1140,8 +1199,8 @@
                   </div>
                   <div class="tasks-list" id="tasks-list">
                     <div style="font-size:12px;color:#9ca3af;">
-                      Нажми «Следующий шаг →» или выбери урок слева. Здесь появятся задачи: каждая — маленький квест.
-                      Решай их в редакторе кода ниже.
+                      Нажми «Следующий шаг →» или выбери урок слева. Справа от теории будут задачи-квесты.
+                      Подробное условие выбранной задачи появится под теорией, отдельно от кода.
                     </div>
                   </div>
                 </div>
@@ -1149,6 +1208,17 @@
             </div>
 
             <div class="content-bottom">
+              <div class="task-details-card">
+                <div class="task-details-title">
+                  Текущее задание
+                  <span id="task-details-subtitle">выбери задачу или нажми «Следующий шаг»</span>
+                </div>
+                <div class="task-details-body" id="task-details-body">
+                  Здесь будет понятное текстовое описание задачи: что нужно сделать, какую функцию написать
+                  и какие конструкции Python пригодятся. Всё отдельно от редактора кода.
+                </div>
+              </div>
+
               <div class="editor-toolbar">
                 <div class="editor-toolbar-left">
                   <div class="code-badge">
@@ -1171,7 +1241,10 @@
                     <span>Редактор кода</span>
                     <span style="font-size:11px;color:#9ca3af;">Tab = 4 пробела · Ctrl+Enter — запуск</span>
                   </div>
-                  <textarea id="code-editor" spellcheck="false" placeholder="# Нажми «Следующий шаг», чтобы начать первую задачу."></textarea>
+                  <div class="code-editor-wrapper">
+                    <div id="line-numbers" class="line-numbers">1</div>
+                    <textarea id="code-editor" spellcheck="false" placeholder="# Нажми «Следующий шаг», чтобы начать первую задачу."></textarea>
+                  </div>
                   <div class="buttons-row">
                     <div class="btn-group">
                       <button id="run-code-btn" class="outline-soft" disabled>
@@ -1275,13 +1348,26 @@
   <li><code>str</code> — строки: реплики персонажей, названия квестов;</li>
   <li><code>bool</code> — логические значения: жив ли персонаж, выполнен ли квест.</li>
 </ul>
+<p><strong>Мини-шпаргалка по синтаксису, которая пригодится в задачах:</strong></p>
+<ul>
+  <li>Присваивание: <code>hp = 100</code>, <code>name = "Геральт"</code></li>
+  <li>Обычная арифметика: <code>a + b</code>, <code>a - b</code>, <code>a / 3</code>, <code>a * 2</code></li>
+  <li>Функции с параметрами и результатом: <code>def func(x, y) -&gt; int: ... return что-то</code></li>
+  <li>Встроенная функция <code>max(a, b)</code> позволяет взять максимум из двух чисел.</li>
+</ul>
 <p>
 Представь, что ты проектируешь HUD в игре: все цифры на экране — это значения переменных.
 Если в коде ошибка, HUD «ломается»: здоровье уходит в минус, деньги появляются из ниоткуда.
+В задачах этого урока мы будем как раз настраивать такие «честные» расчёты.
 </p>
 <div class="theory-highlight">
-  <strong>В этом уроке:</strong> посчитаем урон по боссу, соберём строку диалога героя и 
-  вычислим рейтинг фильма по отзывам зрителей — всё через переменные и простые выражения.
+  <strong>В этом уроке:</strong>
+  <ul>
+    <li>посчитаем урон по боссу с учётом брони (переменные + арифметика);</li>
+    <li>соберём строку диалога героя (строки и f-строки);</li>
+    <li>вычислим рейтинг фильма по трём оценкам (среднее арифметическое).</li>
+  </ul>
+  Всё это — базовый кирпич для любого кода в играх и кино-приложениях.
 </div>
 `,
           tasks: [
@@ -1292,20 +1378,30 @@
                 "Считаем урон, который наносит персонаж боссу, как в RPG.",
               difficulty: "легко",
               recap: [],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>damage_after_armor(base_damage: int, armor: int) -&gt; int</code>,
+которая считает, сколько урона реально получает босс после брони.
+<ul>
+  <li><code>base_damage</code> — исходный урон героя;</li>
+  <li><code>armor</code> — сколько урона «съедает» броня босса.</li>
+</ul>
+<strong>Правила:</strong>
+<ul>
+  <li>урон не может быть отрицательным;</li>
+  <li>если броня больше или равна урону — верни 0;</li>
+  <li>используй обычные вычитания и функцию <code>max</code>, например: <code>max(0, base_damage - armor)</code>.</li>
+</ul>
+По сути это как в бою с боссом в игре: ты видишь большую цифру удара, но по полоске HP списывается меньше.
+`,
               starterCode: `def damage_after_armor(base_damage: int, armor: int) -> int:
-    \"\"\"Возвращает урон по боссу после брони.
+    """Возвращает урон по боссу после брони.
 
     base_damage — базовый урон персонажа
     armor       — броня босса (целое число урона, который поглощается)
 
     Урон не может быть отрицательным. Если броня больше базового урона, верни 0.
-
-    Примеры:
-    >>> damage_after_armor(100, 30)
-    70
-    >>> damage_after_armor(50, 80)
-    0
-    \"\"\"
+    """
     # Напиши формулу: базовый урон минус броня, но минимум 0.
     pass
 `,
@@ -1327,15 +1423,26 @@ test_damage_after_armor()
                 "Собираем строку диалога, как в cut-scene игры или сцене фильма.",
               difficulty: "легко",
               recap: [],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>make_dialogue_line(character: str, phrase: str) -&gt; str</code>,
+которая собирает строку диалога в формате:
+<pre>[Имя]: "фраза"</pre>
+Примеры:
+<ul>
+  <li><code>make_dialogue_line("Геральт", "Ведьмаков не существует.")</code> → <code>[Геральт]: "Ведьмаков не существует."</code></li>
+  <li><code>make_dialogue_line("Элли", "Я умею играть на гитаре.")</code> → <code>[Элли]: "Я умею играть на гитаре."</code></li>
+</ul>
+<strong>Подсказка по теории:</strong><br/>
+Используй f-строки:
+<pre>return f"[{character}]: \\"{phrase}\\""</pre>
+Это как собрать реплику героя для субтитров или диалогового окна в игре.
+`,
               starterCode: `def make_dialogue_line(character: str, phrase: str) -> str:
-    \"\"\"Возвращает строку диалога вида:
+    """Возвращает строку диалога вида:
 
     [Имя]: "фраза"
-
-    Пример:
-    >>> make_dialogue_line("Геральт", "Ведьмаков не существует.")
-    '[Геральт]: "Ведьмаков не существует."'
-    \"\"\"
+    """
     # Используй f-строки или конкатенацию.
     pass
 `,
@@ -1355,13 +1462,18 @@ test_make_dialogue_line()
                 "Считаем среднюю оценку фильма по трём отзывам зрителей.",
               difficulty: "средне",
               recap: ["арифметика"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>movie_rating(a: float, b: float, c: float) -&gt; float</code>,
+которая возвращает среднюю оценку фильма по трём рейтингам зрителей.
+<ul>
+  <li>вход: три числа (например, 8.0, 9.0, 7.0);</li>
+  <li>выход: среднее арифметическое: <code>(a + b + c) / 3</code>.</li>
+</ul>
+Это как страница фильма на КиноПоиске или IMDb: много оценок → одна итоговая цифра.
+`,
               starterCode: `def movie_rating(a: float, b: float, c: float) -> float:
-    \"\"\"Возвращает средний рейтинг фильма по трём оценкам зрителей.
-
-    Пример:
-    >>> movie_rating(8.0, 9.0, 7.0)
-    8.0
-    \"\"\"
+    """Возвращает средний рейтинг фильма по трём оценкам зрителей."""
     # Найди среднее арифметическое трёх чисел.
     pass
 `,
@@ -1396,9 +1508,19 @@ test_movie_rating()
 Фармить опыт в игре, крутить гачу, пересматривать любимую сцену — всё это повторение действий.
 В Python за это отвечают <strong>for</strong> и <strong>while</strong>.
 </p>
+<p><strong>Мини-шпаргалка по синтаксису для этого урока:</strong></p>
+<ul>
+  <li>условие: <code>if level &gt;= 10:</code> ... <code>elif ...</code> ... <code>else:</code> ...</li>
+  <li>цикл по списку: <code>for value in values:</code> ...</li>
+  <li>цикл пока условие истинно: <code>while hp &gt; 0:</code> ...</li>
+</ul>
 <div class="theory-highlight">
-  В задачах мы проверим, пускает ли игра персонажа в подземелье, посчитаем добычу из списка лута 
-  и симулируем несколько ходов боя — как в пошаговой RPG.
+  В задачах мы:
+  <ul>
+    <li>решим, пускает ли игра персонажа в подземелье (условия);</li>
+    <li>посчитаем золото из списка лута (цикл <code>for</code>);</li>
+    <li>посчитаем, за сколько ходов герой победит врага (цикл <code>while</code> + счётчик).</li>
+  </ul>
 </div>
 `,
           tasks: [
@@ -1409,24 +1531,21 @@ test_movie_rating()
                 "Проверяем, пускает ли игра персонажа в подземелье по уровню и ключу.",
               difficulty: "легко",
               recap: ["if"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>can_enter_dungeon(level: int, has_key: bool) -&gt; bool</code>,
+которая решает, пустить ли игрока в подземелье.
+<ul>
+  <li>если уровень &lt; 10 — вход закрыт;</li>
+  <li>если 10 ≤ уровень &lt; 15 — нужен ключ (<code>has_key == True</code>);</li>
+  <li>если уровень ≥ 15 — ключ не нужен.</li>
+</ul>
+<strong>Используем теорию:</strong><br/>
+Обычная конструкция <code>if / elif / else</code>. Верни <code>True</code> или <code>False</code>.
+Это логика «двери в данж» как в любой RPG.
+`,
               starterCode: `def can_enter_dungeon(level: int, has_key: bool) -> bool:
-    \"\"\"Возвращает True, если игрок может войти в подземелье.
-
-    Правила:
-      - уровень должен быть не меньше 10
-      - если уровень меньше 15, нужен ключ
-      - если уровень 15 и больше, ключ не нужен
-
-    Примеры:
-    >>> can_enter_dungeon(9, True)
-    False
-    >>> can_enter_dungeon(10, False)
-    False
-    >>> can_enter_dungeon(12, True)
-    True
-    >>> can_enter_dungeon(20, False)
-    True
-    \"\"\"
+    """Возвращает True, если игрок может войти в подземелье."""
     # Используй if/elif/else.
     pass
 `,
@@ -1452,15 +1571,18 @@ test_can_enter_dungeon()
                 "Суммируем золото из списка предметов, как после рейда в подземелье.",
               difficulty: "средне",
               recap: ["for", "списки"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>total_gold(loot: list[int]) -&gt; int</code>,
+которая суммирует все числа в списке <code>loot</code> и возвращает общий запас золота.
+<ul>
+  <li>если список пустой — вернуть 0;</li>
+  <li>проходим по списку с помощью <code>for</code> и увеличиваем сумму.</li>
+</ul>
+Это как подсчитать, сколько золота ты вынес из рейда, просматривая все сундуки.
+`,
               starterCode: `def total_gold(loot: list[int]) -> int:
-    \"\"\"Возвращает общее количество золота из списка добычи.
-
-    Каждый элемент списка — количество золота в одном сундуке.
-
-    Пример:
-    >>> total_gold([10, 5, 0, 20])
-    35
-    \"\"\"
+    """Возвращает общее количество золота из списка добычи."""
     # Используй цикл for и сумму.
     pass
 `,
@@ -1482,18 +1604,21 @@ test_total_gold()
                 "Считаем, сколько ходов нужно, чтобы герой победил врага с заданным HP.",
               difficulty: "средне",
               recap: ["while", "арифметика"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>turns_to_defeat(enemy_hp: int, damage_per_turn: int) -&gt; int</code>,
+которая считает, за сколько ходов герой победит врага.
+<ul>
+  <li>на каждом ходу мы вычитаем из <code>enemy_hp</code> фиксированный урон;</li>
+  <li>если урон ≤ 0 — вернуть большое число <code>10**9</code> (бой бесконечный);</li>
+  <li>если <code>enemy_hp</code> уже 0 — ходов нужно 0.</li>
+</ul>
+<strong>Используем теорию:</strong><br/>
+Цикл <code>while enemy_hp &gt; 0:</code> и счётчик ходов, который увеличивается каждый раз.
+Как пошаговый бой в JRPG.
+`,
               starterCode: `def turns_to_defeat(enemy_hp: int, damage_per_turn: int) -> int:
-    \"\"\"Считает, за сколько ходов герой победит врага.
-
-    enemy_hp        — здоровье врага
-    damage_per_turn — урон за ход (постоянный)
-
-    Если урон <= 0, верни большое число, например 10**9.
-
-    Пример:
-    >>> turns_to_defeat(100, 40)
-    3  # 40 + 40 + 40 >= 100
-    \"\"\"
+    """Считает, за сколько ходов герой победит врага."""
     # Используй цикл while и счётчик ходов.
     pass
 `,
@@ -1528,13 +1653,19 @@ test_turns_to_defeat()
   <li>Список — упорядоченный набор: предметы в инвентаре, кадры сцены;</li>
   <li>Словарь — ключ-значение: имя NPC → уровень доверия, id предмета → его описание.</li>
 </ul>
-<p>
-Вспомни, как в RPG у тебя меню с инвентарём и отдельная вкладка с персонажами. 
-Мы сделаем что-то похожее, только в Python.
-</p>
+<p><strong>Мини-шпаргалка:</strong></p>
+<ul>
+  <li>копия списка: <code>new_list = old_list.copy()</code> или <code>old_list[:]</code>;</li>
+  <li>создание нового словаря на основе старого: <code>new = dict(old)</code>;</li>
+  <li>доступ к полям словаря: <code>save[slot]["level"]</code>.</li>
+</ul>
 <div class="theory-highlight">
-  В задачах мы будем работать с инвентарём, списком фильмов и базой сохранений игр.
-  Параллельно закрепим функции и передачу аргументов.
+  В задачах мы:
+  <ul>
+    <li>научимся аккуратно добавлять предметы в инвентарь (не портя исходный список);</li>
+    <li>фильтровать фильмы по рейтингу;</li>
+    <li>обновлять словарь сохранений игр, как список сейвов в меню.</li>
+  </ul>
 </div>
 `,
           tasks: [
@@ -1545,19 +1676,19 @@ test_turns_to_defeat()
                 "Работаем со списком предметов как с инвентарём персонажа.",
               difficulty: "легко",
               recap: ["списки", "функции"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию <code>add_item(inventory: list[str], item: str) -&gt; list[str]</code>,
+которая возвращает <em>новый</em> список с добавленным предметом.
+<ul>
+  <li>исходный <code>inventory</code> менять нельзя;</li>
+  <li>нужно создать копию списка, добавить туда <code>item</code> и вернуть копию.</li>
+</ul>
+Это поведение как в игре, где состояние инвентаря на «прошлом сохранении» не меняется,
+если ты делаешь новый сейв.
+`,
               starterCode: `def add_item(inventory: list[str], item: str) -> list[str]:
-    \"\"\"Возвращает новый список инвентаря с добавленным предметом.
-
-    Важно: не изменяй исходный список, создай копию.
-
-    Пример:
-    >>> inv = ["меч", "щит"]
-    >>> new_inv = add_item(inv, "зелье")
-    >>> new_inv
-    ['меч', 'щит', 'зелье']
-    >>> inv
-    ['меч', 'щит']
-    \"\"\"
+    """Возвращает новый список инвентаря с добавленным предметом."""
     # Создай копию списка и верни новую версию.
     pass
 `,
@@ -1581,16 +1712,19 @@ test_add_item()
                 "Отбираем фильмы с высоким рейтингом, как в рекомендациях стриминга.",
               difficulty: "средне",
               recap: ["списки", "условия"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию
+<code>filter_movies(movies: list[tuple[str, float]], min_rating: float) -&gt; list[str]</code>,
+которая выбирает только те фильмы, у которых рейтинг не ниже <code>min_rating</code>.
+<ul>
+  <li><code>movies</code> — список пар <code>(название, рейтинг)</code>;</li>
+  <li>нужно вернуть список <em>названий</em> фильмов, прошедших фильтр.</li>
+</ul>
+Это как раздел «Лучшие по рейтингу» в стриминговом сервисе.
+`,
               starterCode: `def filter_movies(movies: list[tuple[str, float]], min_rating: float) -> list[str]:
-    \"\"\"Фильтрует фильмы по минимальному рейтингу.
-
-    movies — список кортежей (название, рейтинг)
-    Верни список названий фильмов с рейтингом >= min_rating.
-
-    Пример:
-    >>> filter_movies([("Inception", 8.8), ("Movie", 6.0)], 8.0)
-    ['Inception']
-    \"\"\"
+    """Фильтрует фильмы по минимальному рейтингу."""
     # Используй цикл, if и список-результат.
     pass
 `,
@@ -1612,897 +1746,24 @@ test_filter_movies()
                 "Храним и обновляем информацию о сохранениях в словаре.",
               difficulty: "средне+",
               recap: ["dict", "функции"],
+              statement: `
+<strong>Что нужно сделать:</strong><br/>
+Написать функцию
+<code>update_save(saves: dict, slot: int, level: int, location: str) -&gt; dict</code>,
+которая возвращает <em>новый</em> словарь сохранений.
+<ul>
+  <li>ключ — номер слота (<code>slot</code>);</li>
+  <li>значение — словарь с полями <code>"level"</code> и <code>"location"</code>;</li>
+  <li>если слота не было — создаём его; если был — обновляем данные;</li>
+  <li>исходный словарь <code>saves</code> менять нельзя (делаем копию).</li>
+</ul>
+Это как меню загрузки игр: каждый слот имеет свой уровень и локацию.
+`,
               starterCode: `def update_save(saves: dict, slot: int, level: int, location: str) -> dict:
-    \"\"\"Обновляет словарь сохранений и возвращает новый.
-
-    saves — словарь формата:
-      slot -> {"level": int, "location": str}
-
-    Если слота ещё нет — создаём его.
-    Не изменяй исходный словарь, верни копию.
-
-    Пример:
-    >>> s = {}
-    >>> new_s = update_save(s, 1, 10, "Начальная локация")
-    >>> new_s[1]["level"]
-    10
-    \"\"\"
+    """Обновляет словарь сохранений и возвращает новый."""
     # Создай копию словаря и обнови данные по слоту.
     pass
 `,
               tests: `
 def test_update_save():
     s = {}
-    s1 = update_save(s, 1, 10, "Village")
-    assert s == {}, "Исходный словарь не должен меняться"
-    assert 1 in s1 and s1[1]["level"] == 10 and s1[1]["location"] == "Village"
-
-    s2 = update_save(s1, 1, 20, "Castle")
-    assert s2[1]["level"] == 20
-    assert s1[1]["level"] == 10, "Старый словарь должен остаться прежним"
-
-    s3 = update_save(s2, 2, 5, "Forest")
-    assert set(s3.keys()) == {1, 2}
-    print("Все тесты для update_save пройдены!")
-
-test_update_save()
-`,
-            },
-          ],
-        },
-        {
-          id: "lesson4",
-          title: "Урок 4. Повторение: смешиваем темы",
-          estimated: "45–60 мин",
-          tags: ["повторение", "микс тем"],
-          theory: `
-<p><strong>Повторение как New Game+.</strong></p>
-<p>
-В хорошем сериале или игре ты возвращаешься к уже знакомым персонажам и сюжетным линиям,
-но на новом уровне. Здесь так же: мы смешиваем переменные, условия, циклы, списки и словари.
-</p>
-<div class="theory-highlight">
-  В задачах этого урока придётся использовать сразу несколько идей:
-  считать баланс ресурсов, формировать отчёт по фильму и анализировать инвентарь героя.
-</div>
-`,
-          tasks: [
-            {
-              id: "lesson4_task1",
-              title: "Баланс ресурсов после квеста",
-              description:
-                "Считаем итоговый баланс золота и опыта после цепочки событий.",
-              difficulty: "средне+",
-              recap: ["переменные", "циклы", "if"],
-              starterCode: `def quest_result(events: list[tuple[str, int]]) -> dict:
-    \"\"\"Считает итоговый баланс ресурсов после списка событий.
-
-    events — список кортежей (тип, значение), где тип может быть:
-      "gold"  — изменение золота
-      "xp"    — изменение опыта
-      "death" — смерть персонажа (обнуляем золото и опыт)
-
-    Верни словарь вида {"gold": ..., "xp": ...}.
-
-    Пример:
-    >>> quest_result([("gold", 10), ("xp", 50)])
-    {'gold': 10, 'xp': 50}
-    >>> quest_result([("gold", 10), ("death", 0), ("xp", 100)])
-    {'gold': 0, 'xp': 0}
-    \"\"\"
-    # Используй переменные gold и xp и перебор списка событий.
-    pass
-`,
-              tests: `
-def test_quest_result():
-    res1 = quest_result([("gold", 10), ("xp", 50)])
-    assert res1 == {"gold": 10, "xp": 50}
-
-    res2 = quest_result([("gold", 10), ("death", 0), ("xp", 100)])
-    assert res2 == {"gold": 0, "xp": 0}
-
-    res3 = quest_result([("xp", 10), ("xp", 20), ("gold", 5)])
-    assert res3 == {"gold": 5, "xp": 30}
-
-    res4 = quest_result([("gold", 100), ("death", 0), ("gold", 5), ("xp", 10)])
-    assert res4 == {"gold": 5, "xp": 10}
-    print("Все тесты для quest_result пройдены!")
-
-test_quest_result()
-`,
-            },
-            {
-              id: "lesson4_task2",
-              title: "Отчёт по фильму",
-              description:
-                "Строим словарь с кратким отчётом по фильму по входным данным.",
-              difficulty: "средне",
-              recap: ["типизация", "dict", "арифметика"],
-              starterCode: `def movie_report(title: str, year: int, ratings: list[float]) -> dict:
-    \"\"\"Возвращает отчёт по фильму в виде словаря.
-
-    В отчёте должны быть ключи:
-      "title"   — название
-      "year"    — год
-      "votes"   — количество оценок
-      "avg"     — средний рейтинг (0, если голосов нет)
-
-    Пример:
-    >>> movie_report("Inception", 2010, [8.5, 9.0])
-    {'title': 'Inception', 'year': 2010, 'votes': 2, 'avg': 8.75}
-    \"\"\"
-    # Используй len, сумму и деление, не забывай про случай без голосов.
-    pass
-`,
-              tests: `
-def almost_equal(a, b, eps=1e-6):
-    assert abs(a - b) < eps, f"Ожидали {b}, получили {a}"
-
-def test_movie_report():
-    r = movie_report("Inception", 2010, [8.5, 9.0])
-    assert r["title"] == "Inception"
-    assert r["year"] == 2010
-    assert r["votes"] == 2
-    almost_equal(r["avg"], 8.75)
-
-    r2 = movie_report("NoVotes", 2020, [])
-    assert r2["votes"] == 0
-    almost_equal(r2["avg"], 0.0)
-    print("Все тесты для movie_report пройдены!")
-
-test_movie_report()
-`,
-            },
-            {
-              id: "lesson4_task3",
-              title: "Проверка веса инвентаря",
-              description:
-                "Проверяем, не перегружен ли герой предметами (как в Skyrim).",
-              difficulty: "средне+",
-              recap: ["dict", "циклы", "условия"],
-              starterCode: `def is_overloaded(items: dict, max_weight: float) -> bool:
-    \"\"\"Проверяет, перегружен ли герой по весу инвентаря.
-
-    items — словарь формата:
-      название -> вес_предмета (float)
-
-    max_weight — максимально допустимый общий вес.
-
-    Верни True, если суммарный вес строго больше max_weight, иначе False.
-    \"\"\"
-    # Просуммируй веса и сравни с max_weight.
-    pass
-`,
-              tests: `
-def test_is_overloaded():
-    assert is_overloaded({}, 10.0) is False
-    assert is_overloaded({"меч": 3.0, "щит": 5.0}, 10.0) is False
-    assert is_overloaded({"меч": 3.0, "щит": 5.0, "руда": 3.0}, 10.0) is True
-    assert is_overloaded({"камень": 10.0}, 10.0) is False
-    print("Все тесты для is_overloaded пройдены!")
-
-test_is_overloaded()
-`,
-            },
-          ],
-        },
-      ],
-    };
-
-    // ==== ПРОГРЕСС (localStorage) ====
-
-    const STORAGE_KEY = "python_game_course_progress_v2";
-
-    function loadProgress() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { tasks: {} };
-        return JSON.parse(raw);
-      } catch (e) {
-        return { tasks: {} };
-      }
-    }
-
-    function saveProgress(progress) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      } catch (e) {
-        console.warn("Не удалось сохранить прогресс:", e);
-      }
-    }
-
-    let progress = loadProgress();
-
-    function getAllTasks() {
-      const tasks = [];
-      COURSE.lessons.forEach((lesson) => {
-        lesson.tasks.forEach((task) => {
-          tasks.push({ lesson, task });
-        });
-      });
-      return tasks;
-    }
-
-    function isTaskSolved(taskId) {
-      const info = progress.tasks[taskId];
-      return !!(info && info.solved);
-    }
-
-    function updateGlobalProgressUI() {
-      const tasks = getAllTasks();
-      const total = tasks.length;
-      const solved = tasks.reduce((acc, { task }) => {
-        return acc + (isTaskSolved(task.id) ? 1 : 0);
-      }, 0);
-
-      const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
-
-      const bar = document.getElementById("progress-bar-fill");
-      const count = document.getElementById("progress-count");
-      const percentEl = document.getElementById("progress-percent");
-
-      bar.style.width = percent + "%";
-      count.textContent = `${solved} / ${total} задач`;
-      percentEl.textContent = `${percent}%`;
-
-      // обновим статистику
-      updateStatsView(percent, total, solved);
-    }
-
-    // ==== РЕНДЕР УРОКОВ И ЗАДАЧ ====
-
-    let currentLessonId = null;
-    let currentTaskId = null;
-    let lastTestsPassed = false;
-    let currentPhase = "theory"; // "theory" | "practice"
-    let currentView = "course";
-
-    function renderLessonsList() {
-      const container = document.getElementById("lessons-list");
-      container.innerHTML = "";
-
-      COURSE.lessons.forEach((lesson, index) => {
-        const lessonSolvedCount = lesson.tasks.filter((t) => isTaskSolved(t.id)).length;
-        const lessonTotal = lesson.tasks.length;
-        const allSolved = lessonSolvedCount === lessonTotal && lessonTotal > 0;
-
-        const item = document.createElement("div");
-        item.className = "lesson-item";
-        item.dataset.lessonId = lesson.id;
-
-        const left = document.createElement("div");
-        left.className = "lesson-left";
-
-        const title = document.createElement("div");
-        title.className = "lesson-title";
-        title.textContent = `${index + 1}. ${lesson.title}`;
-
-        const desc = document.createElement("div");
-        desc.className = "lesson-desc";
-        desc.textContent = lesson.estimated;
-
-        const meta = document.createElement("div");
-        meta.className = "lesson-meta";
-        const pill = document.createElement("span");
-        pill.className = "pill-small";
-        pill.textContent = lesson.tags.join(" · ");
-        meta.appendChild(pill);
-
-        const progressText = document.createElement("span");
-        progressText.textContent = `${lessonSolvedCount}/${lessonTotal}`;
-        meta.appendChild(progressText);
-
-        left.appendChild(title);
-        left.appendChild(desc);
-        left.appendChild(meta);
-
-        const right = document.createElement("div");
-        right.className = "lesson-status-icon";
-        right.textContent = allSolved ? "⭐" : "🎬";
-
-        item.appendChild(left);
-        item.appendChild(right);
-
-        item.addEventListener("click", () => {
-          selectLesson(lesson.id, { autoSelectTask: true });
-        });
-
-        container.appendChild(item);
-      });
-
-      highlightCurrentLesson();
-    }
-
-    function highlightCurrentLesson() {
-      document.querySelectorAll(".lesson-item").forEach((el) => {
-        if (el.dataset.lessonId === currentLessonId) {
-          el.classList.add("active");
-        } else {
-          el.classList.remove("active");
-        }
-      });
-    }
-
-    function selectLesson(lessonId, options = {}) {
-      currentLessonId = lessonId;
-      currentPhase = "theory";
-      updateStepBar();
-      highlightCurrentLesson();
-
-      const lesson = COURSE.lessons.find((l) => l.id === lessonId);
-      if (!lesson) return;
-
-      document.getElementById("lesson-title").textContent = lesson.title;
-      document.getElementById("lesson-theory").innerHTML = lesson.theory;
-      document.getElementById(
-        "lesson-badge"
-      ).textContent = `теория · ${lesson.tasks.length} задач`;
-
-      const tasksContainer = document.getElementById("tasks-list");
-      tasksContainer.innerHTML = "";
-      lesson.tasks.forEach((task, idx) => {
-        const item = document.createElement("div");
-        item.className = "task-item";
-        item.dataset.taskId = task.id;
-
-        const left = document.createElement("div");
-        left.className = "task-left";
-
-        const title = document.createElement("div");
-        title.className = "task-title";
-        title.textContent = `${idx + 1}. ${task.title}`;
-
-        const desc = document.createElement("div");
-        desc.className = "task-desc";
-        desc.textContent = task.description;
-
-        const meta = document.createElement("div");
-        meta.className = "task-meta";
-        const difficulty = document.createElement("span");
-        difficulty.textContent = task.difficulty;
-        const recap =
-          task.recap && task.recap.length
-            ? document.createElement("span")
-            : null;
-        if (recap) {
-          recap.textContent = `повтор: ${task.recap.join(", ")}`;
-        }
-
-        meta.appendChild(difficulty);
-        if (recap) meta.appendChild(recap);
-
-        left.appendChild(title);
-        left.appendChild(desc);
-        left.appendChild(meta);
-
-        const right = document.createElement("div");
-        right.style.fontSize = "16px";
-        const info = progress.tasks[task.id];
-        right.textContent = info && info.solved ? "✅" : "⏳";
-
-        item.appendChild(left);
-        item.appendChild(right);
-
-        item.addEventListener("click", () => {
-          currentPhase = "practice";
-          updateStepBar();
-          selectTask(task.id);
-        });
-
-        tasksContainer.appendChild(item);
-      });
-
-      document.getElementById(
-        "lesson-tasks-badge"
-      ).textContent = `${lesson.tasks.length} задач`;
-
-      if (options.autoSelectTask) {
-        // выберем первую незачтённую задачу
-        const unsolved =
-          lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
-        if (unsolved) {
-          currentPhase = "practice";
-          updateStepBar();
-          selectTask(unsolved.id);
-        } else {
-          selectTask(null);
-        }
-      }
-    }
-
-    function highlightCurrentTask() {
-      document.querySelectorAll(".task-item").forEach((el) => {
-        if (el.dataset.taskId === currentTaskId) {
-          el.classList.add("active");
-        } else {
-          el.classList.remove("active");
-        }
-      });
-    }
-
-    function selectTask(taskId) {
-      currentTaskId = taskId;
-      lastTestsPassed = false;
-      updateTestsStatus("neutral", "Тесты ещё не запускались");
-      highlightCurrentTask();
-
-      const editor = document.getElementById("code-editor");
-      const runBtn = document.getElementById("run-code-btn");
-      const testsBtn = document.getElementById("run-tests-btn");
-      const submitBtn = document.getElementById("submit-task-btn");
-
-      if (!taskId) {
-        editor.value = "";
-        editor.placeholder = "# Выбери задачу, чтобы увидеть стартовый код";
-        runBtn.disabled = true;
-        testsBtn.disabled = true;
-        submitBtn.disabled = true;
-        document.getElementById("current-task-label").textContent =
-          "Задача не выбрана";
-        return;
-      }
-
-      const lesson = COURSE.lessons.find((l) => l.id === currentLessonId);
-      if (!lesson) return;
-      const task = lesson.tasks.find((t) => t.id === taskId);
-      if (!task) return;
-
-      document.getElementById("current-task-label").textContent = task.title;
-
-      const info = progress.tasks[task.id];
-      if (info && info.code) {
-        editor.value = info.code;
-      } else {
-        editor.value = task.starterCode;
-      }
-
-      runBtn.disabled = false;
-      testsBtn.disabled = false;
-      submitBtn.disabled = !isTaskSolved(task.id);
-
-      if (isTaskSolved(task.id)) {
-        updateTestsStatus("ok", "Ранее зачтено ✅");
-      }
-
-      document.getElementById("output").textContent =
-        "Тут будет вывод твоей программы и результаты тестов.";
-    }
-
-    function updateTestsStatus(status, text) {
-      const container = document.getElementById("tests-status");
-      const dot = container.querySelector(".status-dot");
-      const label = container.querySelector("span:last-child");
-
-      dot.classList.remove("ok", "bad");
-      if (status === "ok") dot.classList.add("ok");
-      if (status === "bad") dot.classList.add("bad");
-      label.textContent = text;
-    }
-
-    // ==== STEP BAR ====
-
-    function updateStepBar() {
-      const items = document.querySelectorAll(".step-item");
-      items.forEach((item) => {
-        const step = item.dataset.step;
-        item.classList.remove("active", "done");
-        if (currentPhase === "theory") {
-          if (step === "theory") item.classList.add("active");
-        } else if (currentPhase === "practice") {
-          if (step === "theory") item.classList.add("done");
-          if (step === "practice") item.classList.add("active");
-        }
-      });
-    }
-
-    function goToNextStep() {
-      if (!COURSE.lessons.length) return;
-
-      if (!currentLessonId) {
-        // старт: выберем первый урок
-        const firstLesson = COURSE.lessons[0];
-        selectLesson(firstLesson.id, { autoSelectTask: false });
-        currentPhase = "theory";
-        updateStepBar();
-        return;
-      }
-
-      const lessonIndex = COURSE.lessons.findIndex(
-        (l) => l.id === currentLessonId
-      );
-      const lesson = COURSE.lessons[lessonIndex];
-      if (!lesson) return;
-
-      if (currentPhase === "theory") {
-        // перейти к первой незачтённой задаче урока
-        const unsolved =
-          lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
-        if (unsolved) {
-          currentPhase = "practice";
-          updateStepBar();
-          selectTask(unsolved.id);
-        }
-        return;
-      }
-
-      if (currentPhase === "practice") {
-        if (!currentTaskId) {
-          // если почему-то задачи не выбраны — выберем первую
-          const unsolved =
-            lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
-          if (unsolved) {
-            selectTask(unsolved.id);
-          }
-          return;
-        }
-
-        // проверим, зачтена ли текущая задача
-        if (!isTaskSolved(currentTaskId)) {
-          alert(
-            "Сначала реши текущую задачу: пройди тесты и нажми «Отправить на зачёт». Тогда курс сам предложит следующую."
-          );
-          return;
-        }
-
-        // попробуем найти следующую незачтённую задачу в уроке
-        const idx = lesson.tasks.findIndex((t) => t.id === currentTaskId);
-        const nextUnsolvedInLesson = lesson.tasks.find(
-          (t, i) => i > idx && !isTaskSolved(t.id)
-        );
-        if (nextUnsolvedInLesson) {
-          selectTask(nextUnsolvedInLesson.id);
-          return;
-        }
-
-        const anyUnsolvedInLesson = lesson.tasks.find(
-          (t) => !isTaskSolved(t.id)
-        );
-        if (anyUnsolvedInLesson) {
-          selectTask(anyUnsolvedInLesson.id);
-          return;
-        }
-
-        // все задачи урока закрыты: перейдём к следующему уроку
-        const nextLesson = COURSE.lessons[lessonIndex + 1];
-        if (nextLesson) {
-          selectLesson(nextLesson.id, { autoSelectTask: false });
-          currentPhase = "theory";
-          updateStepBar();
-        } else {
-          alert(
-            "Ты закрыл все задачи курса! Можешь перейти во вкладку «Статистика» и посмотреть итог, а потом вернуться к любым задачам во вкладке «Повторение»."
-          );
-        }
-      }
-    }
-
-    // ==== PYODIDE (Python в браузере) ====
-
-    let pyodide = null;
-    let pyodideReady = false;
-
-    async function initPyodide() {
-      try {
-        pyodide = await loadPyodide({
-          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/",
-        });
-        await pyodide.runPythonAsync("import sys, io");
-        pyodideReady = true;
-      } catch (e) {
-        console.error("Ошибка загрузки Pyodide:", e);
-        alert(
-          "Не удалось загрузить Pyodide (Python в браузере). Проверь интернет или открой страницу через GitHub Pages/HTTP."
-        );
-      } finally {
-        document.getElementById("loader").classList.remove("active");
-      }
-    }
-
-    async function runUserCode(code) {
-      if (!pyodideReady) {
-        return { ok: false, output: "Pyodide ещё не загрузился." };
-      }
-      try {
-        await pyodide.runPythonAsync(`
-import sys, io
-sys.stdout = io.StringIO()
-`);
-        await pyodide.runPythonAsync(code);
-        const output = pyodide.runPython("sys.stdout.getvalue()");
-        return { ok: true, output };
-      } catch (err) {
-        let output = "";
-        try {
-          output = pyodide.runPython("sys.stdout.getvalue()");
-        } catch (_) {}
-        return {
-          ok: false,
-          output:
-            (output || "") +
-            "\\n\\nОшибка Python: " +
-            (err && err.message ? err.message : String(err)),
-        };
-      }
-    }
-
-    async function runTestsForTask(task, code) {
-      if (!pyodideReady) {
-        return { passed: false, output: "Pyodide ещё не загрузился." };
-      }
-      try {
-        await pyodide.runPythonAsync(`
-import sys, io
-sys.stdout = io.StringIO()
-`);
-        // Сначала выполняем пользовательский код
-        await pyodide.runPythonAsync(code);
-        // Затем — тесты
-        await pyodide.runPythonAsync(task.tests);
-        const output = pyodide.runPython("sys.stdout.getvalue()");
-        return { passed: true, output };
-      } catch (err) {
-        let output = "";
-        try {
-          output = pyodide.runPython("sys.stdout.getvalue()");
-        } catch (_) {}
-        return {
-          passed: false,
-          output:
-            (output || "") +
-            "\\n\\nОшибка тестов: " +
-            (err && err.message ? err.message : String(err)),
-        };
-      }
-    }
-
-    // ==== ОБРАБОТЧИКИ КНОПОК ====
-
-    function setupButtons() {
-      const runBtn = document.getElementById("run-code-btn");
-      const testsBtn = document.getElementById("run-tests-btn");
-      const submitBtn = document.getElementById("submit-task-btn");
-      const clearOutBtn = document.getElementById("clear-output-btn");
-      const editor = document.getElementById("code-editor");
-      const outputEl = document.getElementById("output");
-      const nextStepBtn = document.getElementById("next-step-btn");
-
-      runBtn.addEventListener("click", async () => {
-        if (!currentTaskId) return;
-        const code = editor.value;
-        outputEl.textContent = "Запуск кода...";
-        const res = await runUserCode(code);
-        outputEl.textContent = res.output || "(нет вывода)";
-        updateTestsStatus(
-          res.ok ? "neutral" : "bad",
-          res.ok ? "Код выполнен" : "Ошибка при выполнении"
-        );
-      });
-
-      testsBtn.addEventListener("click", async () => {
-        if (!currentTaskId || !currentLessonId) return;
-        const lesson = COURSE.lessons.find((l) => l.id === currentLessonId);
-        if (!lesson) return;
-        const task = lesson.tasks.find((t) => t.id === currentTaskId);
-        if (!task) return;
-
-        const code = editor.value;
-        outputEl.textContent = "Запускаем тесты...";
-        const res = await runTestsForTask(task, code);
-        outputEl.textContent = res.output || "(нет вывода)";
-
-        if (res.passed) {
-          lastTestsPassed = true;
-          updateTestsStatus("ok", "Все тесты пройдены ✅");
-          if (!progress.tasks[currentTaskId]) {
-            progress.tasks[currentTaskId] = { solved: false, code: "" };
-          }
-          progress.tasks[currentTaskId].code = code;
-          saveProgress(progress);
-          submitBtn.disabled = false;
-        } else {
-          lastTestsPassed = false;
-          updateTestsStatus(
-            "bad",
-            "Тесты не пройдены. Смотри вывод справа."
-          );
-        }
-
-        renderLessonsList();
-        renderReviewView();
-        updateGlobalProgressUI();
-      });
-
-      submitBtn.addEventListener("click", () => {
-        if (!currentTaskId || !lastTestsPassed) {
-          alert(
-            "Сначала пройди все тесты для задачи. После успешного запуска тестов нажми ещё раз."
-          );
-          return;
-        }
-        if (!progress.tasks[currentTaskId]) {
-          progress.tasks[currentTaskId] = { solved: false, code: "" };
-        }
-        progress.tasks[currentTaskId].solved = true;
-        progress.tasks[currentTaskId].code = editor.value;
-        saveProgress(progress);
-        updateGlobalProgressUI();
-        renderLessonsList();
-        renderReviewView();
-        highlightCurrentLesson();
-        highlightCurrentTask();
-        updateTestsStatus("ok", "Задача зачтена ✅");
-
-        alert("Зачёт сохранён в этом браузере. Нажми «Следующий шаг», чтобы двигаться дальше 🎉");
-      });
-
-      clearOutBtn.addEventListener("click", () => {
-        outputEl.textContent =
-          "Тут будет вывод твоей программы и результаты тестов.";
-      });
-
-      editor.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-          e.preventDefault();
-          runBtn.click();
-        }
-      });
-
-      nextStepBtn.addEventListener("click", () => {
-        goToNextStep();
-      });
-    }
-
-    // ==== НАВИГАЦИЯ ПО ВКЛАДКАМ ====
-
-    function switchView(view) {
-      currentView = view;
-      document
-        .querySelectorAll(".top-tabs button")
-        .forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.nav === view);
-        });
-      document
-        .querySelectorAll(".view")
-        .forEach((v) => {
-          v.classList.toggle("active", v.dataset.view === view);
-        });
-
-      if (view === "review") {
-        renderReviewView();
-      }
-      if (view === "stats") {
-        // статистика обновляется в updateGlobalProgressUI, но можно ещё раз
-        const tasks = getAllTasks();
-        const total = tasks.length;
-        const solved = tasks.reduce(
-          (acc, { task }) => acc + (isTaskSolved(task.id) ? 1 : 0),
-          0
-        );
-        const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
-        updateStatsView(percent, total, solved);
-      }
-    }
-
-    function setupNavTabs() {
-      document.querySelectorAll(".top-tabs button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switchView(btn.dataset.nav);
-        });
-      });
-    }
-
-    // ==== REVIEW VIEW ====
-
-    function renderReviewView() {
-      const container = document.getElementById("review-list");
-      if (!container) return;
-      container.innerHTML = "";
-
-      const tasks = getAllTasks();
-      if (!tasks.length) {
-        container.textContent =
-          "Начни обучение во вкладке «Обучение», и здесь появятся задачи.";
-        return;
-      }
-
-      tasks.forEach(({ lesson, task }) => {
-        const item = document.createElement("div");
-        item.className = "review-item";
-
-        const left = document.createElement("div");
-        left.className = "review-left";
-
-        const title = document.createElement("div");
-        title.className = "review-title";
-        title.textContent = task.title;
-
-        const meta = document.createElement("div");
-        meta.className = "review-meta";
-        const lessonSpan = document.createElement("span");
-        lessonSpan.textContent = lesson.title;
-        const statusSpan = Document.createElement
-          ? document.createElement("span")
-          : document.createElement("span"); // fallback
-        const solved = isTaskSolved(task.id);
-        statusSpan.textContent = solved ? "зачтено ✅" : "нужно доработать ⏳";
-
-        meta.appendChild(lessonSpan);
-        meta.appendChild(statusSpan);
-
-        left.appendChild(title);
-        left.appendChild(meta);
-
-        const right = document.createElement("div");
-        const btn = document.createElement("button");
-        btn.textContent = "Перейти к задаче";
-        btn.style.fontSize = "11px";
-        btn.addEventListener("click", () => {
-          switchView("course");
-          selectLesson(lesson.id, { autoSelectTask: false });
-          currentPhase = "practice";
-          updateStepBar();
-          selectTask(task.id);
-        });
-
-        right.appendChild(btn);
-
-        item.appendChild(left);
-        item.appendChild(right);
-        container.appendChild(item);
-      });
-    }
-
-    // ==== STATS VIEW ====
-
-    function updateStatsView(percent, total, solved) {
-      const summaryEl = document.getElementById("stats-summary");
-      const barEl = document.getElementById("stats-progress-bar");
-      const lessonsListEl = document.getElementById("stats-lessons-list");
-      if (!summaryEl || !barEl || !lessonsListEl) return;
-
-      barEl.style.width = percent + "%";
-
-      if (!total) {
-        summaryEl.textContent =
-          "Как только ты решишь первую задачу, здесь появится общая картина курса.";
-        lessonsListEl.textContent =
-          "Начни с первого урока во вкладке «Обучение».";
-        return;
-      }
-
-      summaryEl.innerHTML = `
-Всего задач: <strong>${total}</strong>, зачётных: <strong>${solved}</strong> (${percent}%).
-<br/>
-Можно вернуться к любым задачам во вкладке «Повторение», как к любимым эпизодам сериала.
-`;
-
-      lessonsListEl.innerHTML = "";
-      COURSE.lessons.forEach((lesson, idx) => {
-        const lessonSolvedCount = lesson.tasks.filter((t) => isTaskSolved(t.id))
-          .length;
-        const lessonTotal = lesson.tasks.length;
-        const row = document.createElement("div");
-        row.className = "stats-list-row";
-        const left = document.createElement("span");
-        left.textContent = `${idx + 1}. ${lesson.title}`;
-        const right = document.createElement("span");
-        right.textContent = `${lessonSolvedCount}/${lessonTotal}`;
-        row.appendChild(left);
-        row.appendChild(right);
-        lessonsListEl.appendChild(row);
-      });
-    }
-
-    // ==== ИНИЦИАЛИЗАЦИЯ ====
-
-    document.addEventListener("DOMContentLoaded", () => {
-      renderLessonsList();
-      updateGlobalProgressUI();
-      setupButtons();
-      setupNavTabs();
-      updateStepBar();
-      initPyodide();
-    });
-  </script>
-</body>
-</html>
