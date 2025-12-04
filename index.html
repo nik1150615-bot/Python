@@ -7,11 +7,13 @@
   <style>
     :root {
       --bg: #050816;
-      --bg-elevated: #0b1020;
+      --bg-soft: #0b1020;
       --bg-card: #111827;
+      --bg-card-soft: #020617;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --accent-strong: #0ea5e9;
+      --accent-alt: #a855f7;
       --text: #e5e7eb;
       --text-muted: #9ca3af;
       --danger: #f97373;
@@ -29,7 +31,9 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
         "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1d2538 0, #050816 40%, #020617 100%);
+      background:
+        radial-gradient(circle at top left, #1d2538 0, #020617 40%, #020617 100%),
+        radial-gradient(circle at bottom right, #0f172a 0, #020617 45%, #020617 100%);
       color: var(--text);
       display: flex;
       justify-content: center;
@@ -39,27 +43,35 @@
     .app {
       max-width: 1200px;
       width: 100%;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.99));
       border-radius: 28px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.4);
       box-shadow:
-        0 20px 40px rgba(15, 23, 42, 0.8),
-        0 0 90px rgba(56, 189, 248, 0.15);
+        0 24px 60px rgba(15, 23, 42, 0.9),
+        0 0 120px rgba(56, 189, 248, 0.3);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     header {
-      padding: 18px 22px;
+      padding: 18px 22px 14px 22px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.25);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       backdrop-filter: blur(18px);
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 55%),
-                  linear-gradient(to right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.95));
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 60%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.95));
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .brand {
@@ -69,14 +81,16 @@
     }
 
     .logo {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: radial-gradient(circle at 30% 20%, #facc15 0, #f97316 30%, #0f172a 70%);
+      background:
+        radial-gradient(circle at 20% 20%, #facc15 0, #f97316 20%, transparent 55%),
+        radial-gradient(circle at 70% 80%, #22c55e 0, #0f172a 55%);
       box-shadow:
-        0 0 25px rgba(250, 204, 21, 0.7),
-        0 0 60px rgba(56, 189, 248, 0.45);
+        0 0 32px rgba(250, 204, 21, 0.7),
+        0 0 70px rgba(56, 189, 248, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -92,7 +106,7 @@
     }
 
     .brand-title h1 {
-      font-size: 18px;
+      font-size: 19px;
       margin: 0;
       letter-spacing: 0.03em;
     }
@@ -108,6 +122,8 @@
       gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .pill {
@@ -125,38 +141,199 @@
       height: 8px;
       border-radius: 999px;
       background: var(--success);
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);
     }
 
-    main.layout {
+    .top-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      align-self: flex-start;
+    }
+
+    .top-tabs button {
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 6px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease-out;
+    }
+
+    .top-tabs button span.icon {
+      font-size: 14px;
+    }
+
+    .top-tabs button.active {
+      background: radial-gradient(circle at top, var(--accent), var(--accent-strong));
+      color: #020617;
+      font-weight: 600;
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.8),
+        0 0 40px rgba(37, 99, 235, 0.7);
+    }
+
+    .top-tabs button:not(.active):hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px 14px 16px;
+      gap: 12px;
+      min-height: 520px;
+      max-height: calc(100vh - 160px);
+    }
+
+    .view {
+      display: none;
+      height: 100%;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* STEP BAR */
+
+    .step-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 70%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 70%),
+        rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .step-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-items {
+      display: flex;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .step-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .step-item.active .step-circle {
+      background: radial-gradient(circle at top, var(--accent), var(--accent-strong));
+      color: #020617;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    }
+
+    .step-item.done .step-circle {
+      background: radial-gradient(circle at top, #22c55e, #16a34a);
+      color: #020617;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
+    }
+
+    .step-item.active span.step-label {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .step-bar-right {
+      margin-left: auto;
+    }
+
+    .step-next-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top, #a855f7, #6366f1);
+      color: #020617;
+      font-size: 12px;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      box-shadow:
+        0 0 18px rgba(129, 140, 248, 0.8),
+        0 0 40px rgba(168, 85, 247, 0.7);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .step-next-btn:hover {
+      transform: translateY(-0.5px);
+      box-shadow:
+        0 0 22px rgba(129, 140, 248, 0.9),
+        0 0 50px rgba(168, 85, 247, 0.8);
+    }
+
+    /* COURSE LAYOUT */
+
+    .course-layout {
       display: grid;
       grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
-      min-height: 540px;
-      max-height: calc(100vh - 140px);
+      gap: 10px;
+      height: calc(100% - 52px);
+      /* 52px примерно занимает step-bar */
     }
 
     aside.sidebar {
       border-right: 1px solid rgba(148, 163, 184, 0.24);
-      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
-      padding: 14px;
+      background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.99));
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      border-radius: 18px;
     }
 
     .sidebar-section-title {
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-muted);
     }
 
     .progress-card {
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%),
-        rgba(15, 23, 42, 0.96);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%),
+        rgba(15, 23, 42, 0.99);
       border-radius: var(--radius-lg);
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      padding: 10px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 10px 11px;
       font-size: 12px;
       display: flex;
       flex-direction: column;
@@ -193,13 +370,15 @@
       flex-direction: column;
       gap: 6px;
       margin-top: 4px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
     .lesson-item {
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 8px 9px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 7px 8px;
       font-size: 13px;
       cursor: pointer;
       display: flex;
@@ -211,14 +390,14 @@
 
     .lesson-item:hover {
       border-color: var(--accent);
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.95));
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
       transform: translateY(-1px);
     }
 
     .lesson-item.active {
       border-color: var(--accent-strong);
-      background: linear-gradient(120deg, rgba(15, 23, 42, 0.96), rgba(8, 47, 73, 0.95));
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.98), rgba(8, 47, 73, 0.96));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
     }
 
     .lesson-left {
@@ -228,7 +407,7 @@
     }
 
     .lesson-title {
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .lesson-desc {
@@ -248,7 +427,7 @@
       border-radius: 999px;
       padding: 2px 7px;
       border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.98);
       font-size: 10px;
     }
 
@@ -257,27 +436,26 @@
       line-height: 1;
     }
 
-    section.content {
-      padding: 14px 16px 16px 16px;
+    section.course-content {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      overflow: hidden;
+      gap: 8px;
+      height: 100%;
     }
 
     .content-top {
       display: grid;
       grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1.3fr);
-      gap: 10px;
-      min-height: 260px;
-      max-height: 360px;
+      gap: 8px;
+      min-height: 230px;
+      max-height: 340px;
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(15, 23, 42, 0.99);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-size: 14px;
       overflow: hidden;
       position: relative;
@@ -331,6 +509,8 @@
       gap: 4px;
       font-size: 10px;
       color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .theory-text {
@@ -379,18 +559,18 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(15, 23, 42, 0.98);
       transition: all 0.18s ease-out;
     }
 
     .task-item:hover {
       border-color: var(--accent);
-      background: rgba(15, 23, 42, 0.98);
+      background: rgba(15, 23, 42, 0.99);
     }
 
     .task-item.active {
       border-color: var(--accent-strong);
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.99));
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
     }
 
@@ -465,7 +645,7 @@
     }
 
     .code-area {
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(15, 23, 42, 0.99);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       display: flex;
@@ -474,7 +654,7 @@
     }
 
     .output-area {
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(15, 23, 42, 0.99);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       display: flex;
@@ -489,7 +669,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(2, 6, 23, 0.96));
+      background:
+        radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(2, 6, 23, 0.96));
       border-bottom: 1px solid rgba(15, 23, 42, 0.9);
     }
 
@@ -611,13 +792,15 @@
       gap: 8px;
     }
 
+    /* Loader */
+
     #loader {
       position: fixed;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.98));
       z-index: 999;
     }
 
@@ -666,20 +849,128 @@
       }
     }
 
-    @media (max-width: 960px) {
-      main.layout {
+    /* REVIEW VIEW */
+
+    .review-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .review-list {
+      flex: 1;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.99));
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-item {
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 8px 9px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .review-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .review-title {
+      font-size: 12px;
+    }
+
+    .review-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* STATS VIEW */
+
+    .stats-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 10px;
+      height: 100%;
+    }
+
+    .stats-card {
+      background: rgba(15, 23, 42, 0.99);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .stats-list {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stats-list-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(31, 41, 55, 0.8);
+    }
+
+    .stats-list-row:last-child {
+      border-bottom: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .course-layout {
         grid-template-columns: 1fr;
+        height: auto;
       }
       aside.sidebar {
-        min-height: 180px;
-        max-height: 240px;
+        max-height: 210px;
+      }
+      main {
+        max-height: none;
       }
     }
 
     @media (max-width: 760px) {
       header {
+        padding-bottom: 12px;
+      }
+      .header-top {
         flex-direction: column;
         align-items: flex-start;
+      }
+      .top-tabs {
+        align-self: stretch;
+        justify-content: space-between;
       }
       .content-top {
         grid-template-columns: 1fr;
@@ -688,8 +979,16 @@
       .editor-card {
         grid-template-columns: 1fr;
       }
-      .app {
-        max-height: none;
+      .stats-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .step-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .step-bar-right {
+        margin-left: 0;
       }
     }
   </style>
@@ -702,13 +1001,13 @@
         <span>Загружаем Python-движок в браузер…</span>
       </div>
       <div style="font-size:12px;color:#9ca3af;">
-        Как загрузочный экран в игре: чуть подождать — и можно писать код прямо здесь.
+        Как загрузочный экран в игре: чуть подождать — и можно писать код прямо в этом окне.
       </div>
       <div class="loader-bar">
         <div class="loader-bar-fill"></div>
       </div>
       <div style="font-size:11px;color:#6b7280;">
-        Если загрузка не идёт: проверь интернет или открой файл через GitHub Pages/HTTP, а не как
+        Если загрузка не идёт: проверь интернет или открой страницу через GitHub Pages/HTTP, а не как
         <code>file://</code>.
       </div>
     </div>
@@ -716,152 +1015,228 @@
 
   <div class="app">
     <header>
-      <div class="brand">
-        <div class="logo">Py</div>
-        <div class="brand-title">
-          <h1>Python: игры, кино и код</h1>
-          <span>Интерактивный курс с нуля для разработчика</span>
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">Py</div>
+          <div class="brand-title">
+            <h1>Python: игры, кино и код</h1>
+            <span>Интерактивный курс с нуля для разработчика</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="pill">
+            <div class="pill-dot"></div>
+            <span>Python в браузере · Pyodide</span>
+          </div>
+          <div class="pill">
+            <span>🎮</span>
+            <span>Примеры из игр и кино</span>
+          </div>
         </div>
       </div>
-      <div class="header-right">
-        <div class="pill">
-          <div class="pill-dot"></div>
-          <span>Python в браузере · Pyodide</span>
-        </div>
-        <div class="pill">
-          <span>🎮</span>
-          <span>Примеры из игр и кино</span>
-        </div>
+      <div class="top-tabs">
+        <button data-nav="course" class="active">
+          <span class="icon">📚</span>
+          <span>Обучение</span>
+        </button>
+        <button data-nav="review">
+          <span class="icon">🔁</span>
+          <span>Повторение</span>
+        </button>
+        <button data-nav="stats">
+          <span class="icon">📊</span>
+          <span>Статистика</span>
+        </button>
       </div>
     </header>
 
-    <main class="layout">
-      <aside class="sidebar">
-        <div class="sidebar-section-title">Прогресс</div>
-        <div class="progress-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span>Этот курс — твой сюжетный квест</span>
-            <span style="font-size:12px;">🎯</span>
+    <main>
+      <!-- VIEW: COURSE -->
+      <div class="view active" data-view="course">
+        <div class="step-bar">
+          <div class="step-bar-left">
+            <div class="step-items">
+              <div class="step-item active" data-step="theory">
+                <div class="step-circle">1</div>
+                <span class="step-label">Теория</span>
+              </div>
+              <div class="step-item" data-step="practice">
+                <div class="step-circle">2</div>
+                <span class="step-label">Практика и зачёт</span>
+              </div>
+            </div>
           </div>
-          <div class="progress-bar">
-            <div class="progress-bar-fill" id="progress-bar-fill"></div>
-          </div>
-          <div class="progress-meta">
-            <span id="progress-count">0 / 0 задач</span>
-            <span id="progress-percent">0%</span>
+          <div class="step-bar-right">
+            <button id="next-step-btn" class="step-next-btn">
+              Следующий шаг →
+            </button>
           </div>
         </div>
 
-        <div class="sidebar-section-title">Уроки</div>
-        <div class="lessons-list" id="lessons-list"></div>
-      </aside>
+        <div class="course-layout">
+          <aside class="sidebar">
+            <div class="sidebar-section-title">Прогресс</div>
+            <div class="progress-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Этот курс — твой сюжетный квест</span>
+                <span style="font-size:12px;">🎯</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              </div>
+              <div class="progress-meta">
+                <span id="progress-count">0 / 0 задач</span>
+                <span id="progress-percent">0%</span>
+              </div>
+            </div>
 
-      <section class="content">
-        <div class="content-top">
-          <div class="card">
-            <div class="card-inner">
-              <div class="card-header">
-                <div class="card-title">
-                  <span id="lesson-title">Выбери урок слева</span>
-                  <span class="badge" id="lesson-badge">теория · практика</span>
-                </div>
-                <div class="mini-tags">
-                  <span>🎬 игры и кино</span>
-                  <span>🐍 Python</span>
-                  <span>🧠 навыки разработчика</span>
+            <div class="sidebar-section-title">Уроки</div>
+            <div class="lessons-list" id="lessons-list"></div>
+          </aside>
+
+          <section class="course-content">
+            <div class="content-top">
+              <div class="card">
+                <div class="card-inner">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <span id="lesson-title">Начни с первого урока</span>
+                      <span class="badge" id="lesson-badge">теория · практика</span>
+                    </div>
+                    <div class="mini-tags">
+                      <span>🎬 сцены из игр и кино</span>
+                      <span>🐍 основы Python</span>
+                    </div>
+                  </div>
+                  <div class="theory-text" id="lesson-theory">
+                    <p>
+                      Этот курс построен так, чтобы вести тебя шаг за шагом: сначала теория и примеры из игр/кино,
+                      затем задачи с автопроверкой, потом переход к следующему уроку.
+                    </p>
+                    <p>
+                      Вкладка <strong>«Обучение»</strong> — основная: здесь ты читаешь теорию и решаешь задачи. 
+                      Вкладка <strong>«Повторение»</strong> — чтобы быстро вернуться к любой задаче. 
+                      <strong>«Статистика»</strong> показывает твой прогресс.
+                    </p>
+                    <div class="theory-highlight">
+                      Нажми «Следующий шаг →» вверху: курс сам выберет для тебя первый незакрытый урок и задачу.
+                      Ты двигаешься как по сюжету игры — шаг за шагом.
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="theory-text" id="lesson-theory">
-                <p>
-                  Этот курс строит Python как игру: переменные — это характеристики персонажа, функции — его умения,
-                  списки и словари — инвентарь и база NPC.
-                </p>
-                <p>
-                  Выбирай урок слева, читай теорию, а потом решай задачи внизу. Проверяй код на выводе, 
-                  прогоняй автотесты и отправляй задачи на зачёт.
-                </p>
-                <div class="theory-highlight">
-                  Вспомни, как в <strong>The Witcher</strong> или <strong>Mass Effect</strong> твой выбор влияет на
-                  сюжет. Здесь то же самое: твой код меняет поведение «мира». Мы будем смотреть на Python глазами
-                  гейм-дизайнера и сценариста фильмов.
+
+              <div class="card">
+                <div class="card-inner">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <span>Задачи урока</span>
+                      <span class="badge" id="lesson-tasks-badge">0 задач</span>
+                    </div>
+                    <div class="mini-tags">
+                      <span>автотесты</span>
+                      <span>повторение старых тем</span>
+                    </div>
+                  </div>
+                  <div class="tasks-list" id="tasks-list">
+                    <div style="font-size:12px;color:#9ca3af;">
+                      Нажми «Следующий шаг →» или выбери урок слева. Здесь появятся задачи: каждая — маленький квест.
+                      Решай их в редакторе кода ниже.
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-inner">
-              <div class="card-header">
-                <div class="card-title">
-                  <span>Задачи урока</span>
-                  <span class="badge" id="lesson-tasks-badge">0 задач</span>
+            <div class="content-bottom">
+              <div class="editor-toolbar">
+                <div class="editor-toolbar-left">
+                  <div class="code-badge">
+                    <span>🐍</span>
+                    <span>Python 3 (Pyodide)</span>
+                  </div>
+                  <div id="current-task-label">Задача не выбрана</div>
                 </div>
-                <div class="mini-tags">
-                  <span>автотесты</span>
-                  <span>повторение тем</span>
-                </div>
-              </div>
-              <div class="tasks-list" id="tasks-list">
-                <div style="font-size:12px;color:#9ca3af;">
-                  Сначала выбери урок слева. Здесь появятся задачи: каждая — маленький квест. 
-                  Решай их в редакторе кода внизу.
+                <div class="editor-toolbar-right">
+                  <div class="status-indicator" id="tests-status">
+                    <div class="status-dot"></div>
+                    <span>Тесты ещё не запускались</span>
+                  </div>
                 </div>
               </div>
+
+              <div class="editor-card">
+                <div class="code-area">
+                  <div class="code-header">
+                    <span>Редактор кода</span>
+                    <span style="font-size:11px;color:#9ca3af;">Tab = 4 пробела · Ctrl+Enter — запуск</span>
+                  </div>
+                  <textarea id="code-editor" spellcheck="false" placeholder="# Нажми «Следующий шаг», чтобы начать первую задачу."></textarea>
+                  <div class="buttons-row">
+                    <div class="btn-group">
+                      <button id="run-code-btn" class="outline-soft" disabled>
+                        ▶ Запустить код
+                      </button>
+                      <button id="run-tests-btn" class="outline-soft" disabled>
+                        ✅ Проверить задание тестами
+                      </button>
+                    </div>
+                    <button id="submit-task-btn" class="primary" disabled>
+                      🏁 Отправить на зачёт
+                    </button>
+                  </div>
+                </div>
+
+                <div class="output-area">
+                  <div class="output-header">
+                    <span>Вывод / результаты тестов</span>
+                    <button id="clear-output-btn" style="font-size:11px;padding:3px 9px;">
+                      Очистить
+                    </button>
+                  </div>
+                  <pre id="output">Тут будет вывод твоей программы и результаты тестов.</pre>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- VIEW: REVIEW -->
+      <div class="view" data-view="review">
+        <div class="review-layout">
+          <div class="review-header">
+            <div>
+              <strong>Повторение задач</strong><br />
+              <span style="font-size:12px;color:#9ca3af;">
+                Здесь можно быстро вернуться к любой задаче: незачётные — для доработки, зачтённые — для закрепления.
+              </span>
+            </div>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </div>
+
+      <!-- VIEW: STATS -->
+      <div class="view" data-view="stats">
+        <div class="stats-layout">
+          <div class="stats-card">
+            <div style="font-size:13px;font-weight:600;">Общий прогресс</div>
+            <div id="stats-summary" style="font-size:12px;color:#9ca3af;margin-top:4px;">
+              Данные появятся после начала обучения.
+            </div>
+            <div class="progress-bar" style="margin-top:8px;">
+              <div class="progress-bar-fill" id="stats-progress-bar"></div>
+            </div>
+          </div>
+          <div class="stats-card">
+            <div style="font-size:13px;font-weight:600;">Уроки и задачи</div>
+            <div class="stats-list" id="stats-lessons-list">
+              Начни с первого урока, и здесь появится подробная статистика по каждому.
             </div>
           </div>
         </div>
-
-        <div class="content-bottom">
-          <div class="editor-toolbar">
-            <div class="editor-toolbar-left">
-              <div class="code-badge">
-                <span>🐍</span>
-                <span>Python 3 (Pyodide)</span>
-              </div>
-              <div id="current-task-label">Задача не выбрана</div>
-            </div>
-            <div class="editor-toolbar-right">
-              <div class="status-indicator" id="tests-status">
-                <div class="status-dot"></div>
-                <span>Тесты ещё не запускались</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="editor-card">
-            <div class="code-area">
-              <div class="code-header">
-                <span>Редактор кода</span>
-                <span style="font-size:11px;color:#9ca3af;">Tab = 4 пробела · Ctrl+Enter — запуск</span>
-              </div>
-              <textarea id="code-editor" spellcheck="false" placeholder="# Выбери задачу, чтобы увидеть стартовый код"></textarea>
-              <div class="buttons-row">
-                <div class="btn-group">
-                  <button id="run-code-btn" class="outline-soft" disabled>
-                    ▶ Запустить код
-                  </button>
-                  <button id="run-tests-btn" class="outline-soft" disabled>
-                    ✅ Проверить задание тестами
-                  </button>
-                </div>
-                <button id="submit-task-btn" class="primary" disabled>
-                  🏁 Отправить на зачёт
-                </button>
-              </div>
-            </div>
-
-            <div class="output-area">
-              <div class="output-header">
-                <span>Вывод / результаты тестов</span>
-                <button id="clear-output-btn" style="font-size:11px;padding:3px 9px;">
-                  Очистить
-                </button>
-              </div>
-              <pre id="output">Тут будет вывод твоей программы и результаты тестов.</pre>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
 
     <footer>
@@ -901,12 +1276,12 @@
   <li><code>bool</code> — логические значения: жив ли персонаж, выполнен ли квест.</li>
 </ul>
 <p>
-Представь, что ты проектируешь HUD в игре: все цифры на экране — это значения переменных,
-в коде которых легко ошибиться, если не понимать типы.
+Представь, что ты проектируешь HUD в игре: все цифры на экране — это значения переменных.
+Если в коде ошибка, HUD «ломается»: здоровье уходит в минус, деньги появляются из ниоткуда.
 </p>
 <div class="theory-highlight">
-  <strong>Задачи урока:</strong> мы посчитаем урон по боссу, соберём строку диалога и 
-  вычислим рейтинг фильма по отзывам — всё через переменные и простые выражения.
+  <strong>В этом уроке:</strong> посчитаем урон по боссу, соберём строку диалога героя и 
+  вычислим рейтинг фильма по отзывам зрителей — всё через переменные и простые выражения.
 </div>
 `,
           tasks: [
@@ -1416,7 +1791,7 @@ test_is_overloaded()
 
     // ==== ПРОГРЕСС (localStorage) ====
 
-    const STORAGE_KEY = "python_game_course_progress_v1";
+    const STORAGE_KEY = "python_game_course_progress_v2";
 
     function loadProgress() {
       try {
@@ -1448,12 +1823,16 @@ test_is_overloaded()
       return tasks;
     }
 
+    function isTaskSolved(taskId) {
+      const info = progress.tasks[taskId];
+      return !!(info && info.solved);
+    }
+
     function updateGlobalProgressUI() {
       const tasks = getAllTasks();
       const total = tasks.length;
       const solved = tasks.reduce((acc, { task }) => {
-        const info = progress.tasks[task.id];
-        return acc + (info && info.solved ? 1 : 0);
+        return acc + (isTaskSolved(task.id) ? 1 : 0);
       }, 0);
 
       const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
@@ -1465,6 +1844,9 @@ test_is_overloaded()
       bar.style.width = percent + "%";
       count.textContent = `${solved} / ${total} задач`;
       percentEl.textContent = `${percent}%`;
+
+      // обновим статистику
+      updateStatsView(percent, total, solved);
     }
 
     // ==== РЕНДЕР УРОКОВ И ЗАДАЧ ====
@@ -1472,17 +1854,15 @@ test_is_overloaded()
     let currentLessonId = null;
     let currentTaskId = null;
     let lastTestsPassed = false;
+    let currentPhase = "theory"; // "theory" | "practice"
+    let currentView = "course";
 
     function renderLessonsList() {
       const container = document.getElementById("lessons-list");
       container.innerHTML = "";
 
       COURSE.lessons.forEach((lesson, index) => {
-        const lessonSolvedCount = lesson.tasks.filter((t) => {
-          const info = progress.tasks[t.id];
-          return info && info.solved;
-        }).length;
-
+        const lessonSolvedCount = lesson.tasks.filter((t) => isTaskSolved(t.id)).length;
         const lessonTotal = lesson.tasks.length;
         const allSolved = lessonSolvedCount === lessonTotal && lessonTotal > 0;
 
@@ -1523,7 +1903,9 @@ test_is_overloaded()
         item.appendChild(left);
         item.appendChild(right);
 
-        item.addEventListener("click", () => selectLesson(lesson.id));
+        item.addEventListener("click", () => {
+          selectLesson(lesson.id, { autoSelectTask: true });
+        });
 
         container.appendChild(item);
       });
@@ -1541,21 +1923,21 @@ test_is_overloaded()
       });
     }
 
-    function selectLesson(lessonId) {
+    function selectLesson(lessonId, options = {}) {
       currentLessonId = lessonId;
+      currentPhase = "theory";
+      updateStepBar();
       highlightCurrentLesson();
 
       const lesson = COURSE.lessons.find((l) => l.id === lessonId);
       if (!lesson) return;
 
-      // Теория
       document.getElementById("lesson-title").textContent = lesson.title;
       document.getElementById("lesson-theory").innerHTML = lesson.theory;
       document.getElementById(
         "lesson-badge"
       ).textContent = `теория · ${lesson.tasks.length} задач`;
 
-      // Список задач
       const tasksContainer = document.getElementById("tasks-list");
       tasksContainer.innerHTML = "";
       lesson.tasks.forEach((task, idx) => {
@@ -1601,7 +1983,11 @@ test_is_overloaded()
         item.appendChild(left);
         item.appendChild(right);
 
-        item.addEventListener("click", () => selectTask(task.id));
+        item.addEventListener("click", () => {
+          currentPhase = "practice";
+          updateStepBar();
+          selectTask(task.id);
+        });
 
         tasksContainer.appendChild(item);
       });
@@ -1609,11 +1995,18 @@ test_is_overloaded()
       document.getElementById(
         "lesson-tasks-badge"
       ).textContent = `${lesson.tasks.length} задач`;
-      // Автовыбор первой задачи урока
-      if (lesson.tasks[0]) {
-        selectTask(lesson.tasks[0].id);
-      } else {
-        selectTask(null);
+
+      if (options.autoSelectTask) {
+        // выберем первую незачтённую задачу
+        const unsolved =
+          lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
+        if (unsolved) {
+          currentPhase = "practice";
+          updateStepBar();
+          selectTask(unsolved.id);
+        } else {
+          selectTask(null);
+        }
       }
     }
 
@@ -1665,9 +2058,9 @@ test_is_overloaded()
 
       runBtn.disabled = false;
       testsBtn.disabled = false;
-      submitBtn.disabled = !(info && info.solved);
+      submitBtn.disabled = !isTaskSolved(task.id);
 
-      if (info && info.solved) {
+      if (isTaskSolved(task.id)) {
         updateTestsStatus("ok", "Ранее зачтено ✅");
       }
 
@@ -1684,6 +2077,103 @@ test_is_overloaded()
       if (status === "ok") dot.classList.add("ok");
       if (status === "bad") dot.classList.add("bad");
       label.textContent = text;
+    }
+
+    // ==== STEP BAR ====
+
+    function updateStepBar() {
+      const items = document.querySelectorAll(".step-item");
+      items.forEach((item) => {
+        const step = item.dataset.step;
+        item.classList.remove("active", "done");
+        if (currentPhase === "theory") {
+          if (step === "theory") item.classList.add("active");
+        } else if (currentPhase === "practice") {
+          if (step === "theory") item.classList.add("done");
+          if (step === "practice") item.classList.add("active");
+        }
+      });
+    }
+
+    function goToNextStep() {
+      if (!COURSE.lessons.length) return;
+
+      if (!currentLessonId) {
+        // старт: выберем первый урок
+        const firstLesson = COURSE.lessons[0];
+        selectLesson(firstLesson.id, { autoSelectTask: false });
+        currentPhase = "theory";
+        updateStepBar();
+        return;
+      }
+
+      const lessonIndex = COURSE.lessons.findIndex(
+        (l) => l.id === currentLessonId
+      );
+      const lesson = COURSE.lessons[lessonIndex];
+      if (!lesson) return;
+
+      if (currentPhase === "theory") {
+        // перейти к первой незачтённой задаче урока
+        const unsolved =
+          lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
+        if (unsolved) {
+          currentPhase = "practice";
+          updateStepBar();
+          selectTask(unsolved.id);
+        }
+        return;
+      }
+
+      if (currentPhase === "practice") {
+        if (!currentTaskId) {
+          // если почему-то задачи не выбраны — выберем первую
+          const unsolved =
+            lesson.tasks.find((t) => !isTaskSolved(t.id)) || lesson.tasks[0];
+          if (unsolved) {
+            selectTask(unsolved.id);
+          }
+          return;
+        }
+
+        // проверим, зачтена ли текущая задача
+        if (!isTaskSolved(currentTaskId)) {
+          alert(
+            "Сначала реши текущую задачу: пройди тесты и нажми «Отправить на зачёт». Тогда курс сам предложит следующую."
+          );
+          return;
+        }
+
+        // попробуем найти следующую незачтённую задачу в уроке
+        const idx = lesson.tasks.findIndex((t) => t.id === currentTaskId);
+        const nextUnsolvedInLesson = lesson.tasks.find(
+          (t, i) => i > idx && !isTaskSolved(t.id)
+        );
+        if (nextUnsolvedInLesson) {
+          selectTask(nextUnsolvedInLesson.id);
+          return;
+        }
+
+        const anyUnsolvedInLesson = lesson.tasks.find(
+          (t) => !isTaskSolved(t.id)
+        );
+        if (anyUnsolvedInLesson) {
+          selectTask(anyUnsolvedInLesson.id);
+          return;
+        }
+
+        // все задачи урока закрыты: перейдём к следующему уроку
+        const nextLesson = COURSE.lessons[lessonIndex + 1];
+        if (nextLesson) {
+          selectLesson(nextLesson.id, { autoSelectTask: false });
+          currentPhase = "theory";
+          updateStepBar();
+        } else {
+          alert(
+            "Ты закрыл все задачи курса! Можешь перейти во вкладку «Статистика» и посмотреть итог, а потом вернуться к любым задачам во вкладке «Повторение»."
+          );
+        }
+      }
     }
 
     // ==== PYODIDE (Python в браузере) ====
@@ -1774,6 +2264,7 @@ sys.stdout = io.StringIO()
       const clearOutBtn = document.getElementById("clear-output-btn");
       const editor = document.getElementById("code-editor");
       const outputEl = document.getElementById("output");
+      const nextStepBtn = document.getElementById("next-step-btn");
 
       runBtn.addEventListener("click", async () => {
         if (!currentTaskId) return;
@@ -1802,13 +2293,11 @@ sys.stdout = io.StringIO()
         if (res.passed) {
           lastTestsPassed = true;
           updateTestsStatus("ok", "Все тесты пройдены ✅");
-          // Сохраняем код в прогрессе
           if (!progress.tasks[currentTaskId]) {
             progress.tasks[currentTaskId] = { solved: false, code: "" };
           }
           progress.tasks[currentTaskId].code = code;
           saveProgress(progress);
-          // Разрешаем отправку на зачёт
           submitBtn.disabled = false;
         } else {
           lastTestsPassed = false;
@@ -1817,12 +2306,16 @@ sys.stdout = io.StringIO()
             "Тесты не пройдены. Смотри вывод справа."
           );
         }
+
+        renderLessonsList();
+        renderReviewView();
+        updateGlobalProgressUI();
       });
 
       submitBtn.addEventListener("click", () => {
         if (!currentTaskId || !lastTestsPassed) {
           alert(
-            "Сначала пройди все тесты для задачи. После успешного запуска тестов кнопка становится осмысленной 🙂"
+            "Сначала пройди все тесты для задачи. После успешного запуска тестов нажми ещё раз."
           );
           return;
         }
@@ -1834,11 +2327,12 @@ sys.stdout = io.StringIO()
         saveProgress(progress);
         updateGlobalProgressUI();
         renderLessonsList();
+        renderReviewView();
         highlightCurrentLesson();
         highlightCurrentTask();
         updateTestsStatus("ok", "Задача зачтена ✅");
 
-        alert("Зачёт сохранён в этом браузере. Можно двигаться дальше! 🎉");
+        alert("Зачёт сохранён в этом браузере. Нажми «Следующий шаг», чтобы двигаться дальше 🎉");
       });
 
       clearOutBtn.addEventListener("click", () => {
@@ -1846,12 +2340,156 @@ sys.stdout = io.StringIO()
           "Тут будет вывод твоей программы и результаты тестов.";
       });
 
-      // Ctrl+Enter — запуск кода
       editor.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           runBtn.click();
         }
+      });
+
+      nextStepBtn.addEventListener("click", () => {
+        goToNextStep();
+      });
+    }
+
+    // ==== НАВИГАЦИЯ ПО ВКЛАДКАМ ====
+
+    function switchView(view) {
+      currentView = view;
+      document
+        .querySelectorAll(".top-tabs button")
+        .forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.nav === view);
+        });
+      document
+        .querySelectorAll(".view")
+        .forEach((v) => {
+          v.classList.toggle("active", v.dataset.view === view);
+        });
+
+      if (view === "review") {
+        renderReviewView();
+      }
+      if (view === "stats") {
+        // статистика обновляется в updateGlobalProgressUI, но можно ещё раз
+        const tasks = getAllTasks();
+        const total = tasks.length;
+        const solved = tasks.reduce(
+          (acc, { task }) => acc + (isTaskSolved(task.id) ? 1 : 0),
+          0
+        );
+        const percent = total > 0 ? Math.round((solved / total) * 100) : 0;
+        updateStatsView(percent, total, solved);
+      }
+    }
+
+    function setupNavTabs() {
+      document.querySelectorAll(".top-tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchView(btn.dataset.nav);
+        });
+      });
+    }
+
+    // ==== REVIEW VIEW ====
+
+    function renderReviewView() {
+      const container = document.getElementById("review-list");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const tasks = getAllTasks();
+      if (!tasks.length) {
+        container.textContent =
+          "Начни обучение во вкладке «Обучение», и здесь появятся задачи.";
+        return;
+      }
+
+      tasks.forEach(({ lesson, task }) => {
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const left = document.createElement("div");
+        left.className = "review-left";
+
+        const title = document.createElement("div");
+        title.className = "review-title";
+        title.textContent = task.title;
+
+        const meta = document.createElement("div");
+        meta.className = "review-meta";
+        const lessonSpan = document.createElement("span");
+        lessonSpan.textContent = lesson.title;
+        const statusSpan = Document.createElement
+          ? document.createElement("span")
+          : document.createElement("span"); // fallback
+        const solved = isTaskSolved(task.id);
+        statusSpan.textContent = solved ? "зачтено ✅" : "нужно доработать ⏳";
+
+        meta.appendChild(lessonSpan);
+        meta.appendChild(statusSpan);
+
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const right = document.createElement("div");
+        const btn = document.createElement("button");
+        btn.textContent = "Перейти к задаче";
+        btn.style.fontSize = "11px";
+        btn.addEventListener("click", () => {
+          switchView("course");
+          selectLesson(lesson.id, { autoSelectTask: false });
+          currentPhase = "practice";
+          updateStepBar();
+          selectTask(task.id);
+        });
+
+        right.appendChild(btn);
+
+        item.appendChild(left);
+        item.appendChild(right);
+        container.appendChild(item);
+      });
+    }
+
+    // ==== STATS VIEW ====
+
+    function updateStatsView(percent, total, solved) {
+      const summaryEl = document.getElementById("stats-summary");
+      const barEl = document.getElementById("stats-progress-bar");
+      const lessonsListEl = document.getElementById("stats-lessons-list");
+      if (!summaryEl || !barEl || !lessonsListEl) return;
+
+      barEl.style.width = percent + "%";
+
+      if (!total) {
+        summaryEl.textContent =
+          "Как только ты решишь первую задачу, здесь появится общая картина курса.";
+        lessonsListEl.textContent =
+          "Начни с первого урока во вкладке «Обучение».";
+        return;
+      }
+
+      summaryEl.innerHTML = `
+Всего задач: <strong>${total}</strong>, зачётных: <strong>${solved}</strong> (${percent}%).
+<br/>
+Можно вернуться к любым задачам во вкладке «Повторение», как к любимым эпизодам сериала.
+`;
+
+      lessonsListEl.innerHTML = "";
+      COURSE.lessons.forEach((lesson, idx) => {
+        const lessonSolvedCount = lesson.tasks.filter((t) => isTaskSolved(t.id))
+          .length;
+        const lessonTotal = lesson.tasks.length;
+        const row = document.createElement("div");
+        row.className = "stats-list-row";
+        const left = document.createElement("span");
+        left.textContent = `${idx + 1}. ${lesson.title}`;
+        const right = document.createElement("span");
+        right.textContent = `${lessonSolvedCount}/${lessonTotal}`;
+        row.appendChild(left);
+        row.appendChild(right);
+        lessonsListEl.appendChild(row);
       });
     }
 
@@ -1861,9 +2499,10 @@ sys.stdout = io.StringIO()
       renderLessonsList();
       updateGlobalProgressUI();
       setupButtons();
+      setupNavTabs();
+      updateStepBar();
       initPyodide();
     });
   </script>
 </body>
 </html>
-
